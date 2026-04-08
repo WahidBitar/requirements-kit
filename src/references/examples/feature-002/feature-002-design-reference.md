@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Feature ID / Title** | `feature-002` — `Maintenance Queue Review` |
 | **Status** | Draft |
-| **Source Overview File** | `./feature-002-overview.md` |
+| **Source Overview File** | [Feature Overview](./feature-002-overview.md) |
 | **Primary Design Owner** | `TBD` |
 
 ## 2) Shared UX Goals & Principles
@@ -55,7 +55,7 @@
 
 | Asset / Reference | Type | Path / Link | How to Use It |
 | :--- | :--- | :--- | :--- |
-| Queue sketch | Markdown | `./feature-002-resources/diagrams.md` | Reference only |
+| Queue sketch | Markdown | [Diagrams](./feature-002-resources/diagrams.md) | Reference only |
 
 ## 9) Story Consumption Map
 

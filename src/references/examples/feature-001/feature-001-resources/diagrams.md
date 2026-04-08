@@ -7,6 +7,12 @@
 - **Purpose:** Show the shared request creation and follow-up photo flow.
 - **Source:** BA draft
 
+### Related Links
+- [Feature Overview](../feature-001-overview.md)
+- [Feature Design Reference](../feature-001-design-reference.md)
+- [Story 001 Full Details](../story-001/story-001-full-details.md)
+- [Story 002 Full Details](../story-002/story-002-full-details.md)
+
 ### Diagram
 ```mermaid
 flowchart TD

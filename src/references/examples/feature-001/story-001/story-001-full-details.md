@@ -13,7 +13,7 @@
 | **Assumptions** | Residents are already authenticated in the portal |
 
 **Links**
-- Designs / wireframes: `../feature-001-design-reference.md`
+- Designs / wireframes: [Feature Design Reference](../feature-001-design-reference.md)
 - Related docs / policies: Maintenance intake policy v3
 - API docs / contracts: Notification API v2
 
@@ -155,7 +155,7 @@
 
 ## 9) Design & Technical Context
 
-- **Design assets**: `../feature-001-design-reference.md`
+- **Design assets**: [Feature Design Reference](../feature-001-design-reference.md)
 - **Technical notes / constraints**: Use the existing resident portal form framework.
 - **Architecture notes**: Maintenance requests remain in the resident-ops service; do not introduce a new service.
 
@@ -238,12 +238,12 @@ Feature: Submit maintenance request
 
 ### Linked Feature Context
 - **Feature ID:** `feature-001`
-- **Feature Overview File:** `../feature-001-overview.md`
-- **Feature Design Reference File:** `../feature-001-design-reference.md`
-- **Feature Feedback Log:** `../feature-001-resources/feedback-notes.md`
-- **Feature Change Log:** `../feature-001-resources/change-requests.md`
-- **Feature Diagrams Log:** `../feature-001-resources/diagrams.md`
-- **Related Stories:** `../story-002/story-002-full-details.md`
+- **Feature Overview File:** [Feature Overview](../feature-001-overview.md)
+- **Feature Design Reference File:** [Feature Design Reference](../feature-001-design-reference.md)
+- **Feature Feedback Log:** [Feature Feedback Log](../feature-001-resources/feedback-notes.md)
+- **Feature Change Log:** [Feature Change Log](../feature-001-resources/change-requests.md)
+- **Feature Diagrams Log:** [Feature Diagrams Log](../feature-001-resources/diagrams.md)
+- **Related Stories:** [Story 002 Full Details](../story-002/story-002-full-details.md)
 
 ### Stack & File Constraints
 - **Tech stack constraints:** Must use the existing resident portal form framework and resident-ops service.
@@ -256,8 +256,8 @@ Feature: Submit maintenance request
 
 ### Linked Design Prompt
 - **Design Prompt ID:** DP-001
-- **Design Prompt File:** `./story-001-design-prompt.md`
+- **Design Prompt File:** [Story 001 Design Prompt](./story-001-design-prompt.md)
 
 ### Linked Spec-Kit Prompts
-- **Specify File:** `./story-001-spec-specify-prompt.md`
-- **Plan File:** `./story-001-spec-plan.md`
+- **Specify File:** [Story 001 Specify Prompt](./story-001-spec-specify-prompt.md)
+- **Plan File:** [Story 001 Plan Prompt](./story-001-spec-plan.md)

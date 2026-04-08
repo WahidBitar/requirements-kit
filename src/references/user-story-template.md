@@ -26,7 +26,7 @@ Before filling this template:
 | **Dependencies** | *(required — list stories or systems this is blocked by or blocking; write "None" if none)* |
 | **Assumptions** | *(required — list unverified facts being relied on; write "None" if none)* |
 
-**Links** *(write "None" for any link type that does not yet exist)*
+**Links** *(write "None" for any link type that does not yet exist; use basic inline Markdown links for repo files)*
 - Designs / wireframes:
 - Related docs / policies:
 - API docs / contracts:
@@ -327,12 +327,12 @@ This section is mandatory. It captures the technical boundaries any implementer 
 This subsection is mandatory. It mirrors the canonical relationship data from `feature-[N]-overview.md`. If any value here disagrees with the feature overview, the feature overview wins and this story file must be resynced.
 
 - **Feature ID:** *(e.g., `feature-001` — required)*
-- **Feature Overview File:** *(relative path from the story folder, e.g., `../feature-001-overview.md`)*
-- **Feature Design Reference File:** *(relative path from the story folder, e.g., `../feature-001-design-reference.md`)*
-- **Feature Feedback Log:** *(relative path from the story folder, e.g., `../feature-001-resources/feedback-notes.md`)*
-- **Feature Change Log:** *(relative path from the story folder, e.g., `../feature-001-resources/change-requests.md`)*
-- **Feature Diagrams Log:** *(relative path from the story folder, e.g., `../feature-001-resources/diagrams.md`)*
-- **Related Stories:** *(relative paths to related story full-details files, comma-separated if more than one, e.g., `../story-002/story-002-full-details.md`; write `None` if none)*
+- **Feature Overview File:** *(basic inline Markdown link from the story folder, e.g., `[Feature Overview](../feature-001-overview.md)`)*
+- **Feature Design Reference File:** *(basic inline Markdown link from the story folder, e.g., `[Feature Design Reference](../feature-001-design-reference.md)`)*
+- **Feature Feedback Log:** *(basic inline Markdown link from the story folder, e.g., `[Feature Feedback Log](../feature-001-resources/feedback-notes.md)`)*
+- **Feature Change Log:** *(basic inline Markdown link from the story folder, e.g., `[Feature Change Log](../feature-001-resources/change-requests.md)`)*
+- **Feature Diagrams Log:** *(basic inline Markdown link from the story folder, e.g., `[Feature Diagrams Log](../feature-001-resources/diagrams.md)`)*
+- **Related Stories:** *(basic inline Markdown links to related story full-details files, comma-separated if more than one, e.g., `[Story 002 Full Details](../story-002/story-002-full-details.md)`; write `None` if none)*
 
 ### Stack & File Constraints
 - **Tech stack constraints:** *(e.g., "Must use existing AuthService — do not create a new auth module"; write "None defined" if not applicable)*
@@ -345,8 +345,8 @@ This subsection is mandatory. It mirrors the canonical relationship data from `f
 
 ### Linked Design Prompt
 - **Design Prompt ID:** *(e.g., DP-003)*
-- **Design Prompt File:** *(relative path to the design prompt file, e.g., `./story-001-design-prompt.md`; write "None" if not generated)*
+- **Design Prompt File:** *(basic inline Markdown link to the design prompt file, e.g., `[Story 001 Design Prompt](./story-001-design-prompt.md)`; write `None` if not generated)*
 
 ### Linked Spec-Kit Prompts
-- **Specify File:** *(relative path to the specify prompt file, e.g., `./story-001-spec-specify-prompt.md`; write "None" if not yet generated)*
-- **Plan File:** *(relative path to the plan prompt file, e.g., `./story-001-spec-plan.md`; write "None" if not yet generated)*
+- **Specify File:** *(basic inline Markdown link to the specify prompt file, e.g., `[Story 001 Specify Prompt](./story-001-spec-specify-prompt.md)`; write `None` if not yet generated)*
+- **Plan File:** *(basic inline Markdown link to the plan prompt file, e.g., `[Story 001 Plan Prompt](./story-001-spec-plan.md)`; write `None` if not yet generated)*

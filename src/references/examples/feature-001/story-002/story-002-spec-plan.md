@@ -6,7 +6,12 @@ source_feature_overview: "../feature-001-overview.md"
 
 # Attach photos to maintenance request — Technical Plan Context
 
-Spec: ./story-002-spec-specify-prompt.md
+## References
+- Source story: [Story 002 Full Details](./story-002-full-details.md)
+- Specify prompt: [Story 002 Specify Prompt](./story-002-spec-specify-prompt.md)
+- Feature overview: [Feature Overview](../feature-001-overview.md)
+
+Spec: [Story 002 Specify Prompt](./story-002-spec-specify-prompt.md)
 
 ## Data Model
 - `MaintenanceRequestAttachment`: request_id, attachment_id, file_url, upload_status, caption

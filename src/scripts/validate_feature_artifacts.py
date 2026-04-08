@@ -24,24 +24,29 @@ from pathlib import Path
 FEATURE_ID_RE = re.compile(r"^feature-\d{3}$")
 STORY_ID_RE = re.compile(r"story-\d{3}")
 STORY_DIR_RE = re.compile(r"^story-\d{3}$")
+RELATIVE_MD_PATH_PATTERN = r"(?:\./|\.\./)[A-Za-z0-9._\-/]+\.md"
+SECTION_HEADING_RE = re.compile(r"^##\s+\d+\)", re.MULTILINE)
+STORY_MAP_SECTION_RE = re.compile(r"^##\s+5\)\s+Story Map & Backlog\s*$", re.MULTILINE)
 STORY_MAP_ROW_RE = re.compile(
     r"^\|\s*`?(story-\d{3})`?\s*\|"
     r"\s*(.*?)\|"
     r"\s*(.*?)\|"
     r"\s*(.*?)\|"
-    r"\s*`?([^`|]+)`?\s*\|"
-    r"\s*`?([^`|]+)`?\s*\|"
-    r"\s*`?(\./story-\d{3}/story-\d{3}-full-details\.md)`?\s*\|$",
+    r"\s*(.*?)\|"
+    r"\s*(.*?)\|"
+    r"\s*(.*?)\|$",
     re.MULTILINE,
 )
 FEATURE_ID_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature ID:\*\*\s*`?(feature-\d{3})`?\s*$", re.MULTILINE)
-OVERVIEW_FILE_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Overview File:\*\*\s*`?(\.\./feature-\d{3}-overview\.md)`?\s*$", re.MULTILINE)
-DESIGN_REF_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Design Reference File:\*\*\s*`?(\.\./feature-\d{3}-design-reference\.md)`?\s*$", re.MULTILINE)
-FEEDBACK_LOG_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Feedback Log:\*\*\s*`?(\.\./feature-\d{3}-resources/feedback-notes\.md)`?\s*$", re.MULTILINE)
-CHANGE_LOG_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Change Log:\*\*\s*`?(\.\./feature-\d{3}-resources/change-requests\.md)`?\s*$", re.MULTILINE)
-DIAGRAMS_LOG_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Diagrams Log:\*\*\s*`?(\.\./feature-\d{3}-resources/diagrams\.md)`?\s*$", re.MULTILINE)
+OVERVIEW_FILE_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Overview File:\*\*\s*(.*?)\s*$", re.MULTILINE)
+DESIGN_REF_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Design Reference File:\*\*\s*(.*?)\s*$", re.MULTILINE)
+FEEDBACK_LOG_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Feedback Log:\*\*\s*(.*?)\s*$", re.MULTILINE)
+CHANGE_LOG_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Change Log:\*\*\s*(.*?)\s*$", re.MULTILINE)
+DIAGRAMS_LOG_LINE_RE = re.compile(r"^\s*-\s+\*\*Feature Diagrams Log:\*\*\s*(.*?)\s*$", re.MULTILINE)
 RELATED_STORIES_LINE_RE = re.compile(r"^\s*-\s+\*\*Related Stories:\*\*\s*(.*?)\s*$", re.MULTILINE)
-RELATIVE_MD_PATH_RE = re.compile(r"(?P<path>(?:\./|\.\./)[A-Za-z0-9._\-/]+\.md)")
+INLINE_MD_LINK_RE = re.compile(rf"\[[^\]]+\]\((?P<path>{RELATIVE_MD_PATH_PATTERN})\)")
+RELATIVE_MD_PATH_RE = re.compile(rf"(?P<path>{RELATIVE_MD_PATH_PATTERN})")
+REFERENCE_STYLE_LINK_DEF_RE = re.compile(rf"^\[[^\]]+\]:\s*{RELATIVE_MD_PATH_PATTERN}\s*$", re.MULTILINE)
 
 
 def add_issue(issues: list[dict[str, object]], severity: str, check: str, message: str, evidence: str | None = None) -> None:
@@ -63,14 +68,43 @@ def normalize_story_ids(value: str) -> list[str]:
     return seen
 
 
+def extract_md_paths(value: str) -> list[str]:
+    paths: list[str] = []
+    for match in INLINE_MD_LINK_RE.finditer(value):
+        path = match.group("path")
+        if path not in paths:
+            paths.append(path)
+
+    stripped_value = INLINE_MD_LINK_RE.sub("", value)
+    for match in RELATIVE_MD_PATH_RE.finditer(stripped_value):
+        path = match.group("path")
+        if path not in paths:
+            paths.append(path)
+
+    return paths
+
+
+def extract_first_md_path(value: str) -> str | None:
+    paths = extract_md_paths(value)
+    return paths[0] if paths else None
+
+
 def parse_story_registry(overview_text: str) -> dict[str, dict[str, object]]:
+    story_map_match = STORY_MAP_SECTION_RE.search(overview_text)
+    if not story_map_match:
+        return {}
+
+    start = story_map_match.end()
+    next_section_match = SECTION_HEADING_RE.search(overview_text, start)
+    story_map_text = overview_text[start: next_section_match.start() if next_section_match else len(overview_text)]
+
     registry: dict[str, dict[str, object]] = {}
-    for match in STORY_MAP_ROW_RE.finditer(overview_text):
+    for match in STORY_MAP_ROW_RE.finditer(story_map_text):
         story_id = match.group(1)
         registry[story_id] = {
             "depends_on": normalize_story_ids(match.group(5)),
             "related_stories": normalize_story_ids(match.group(6)),
-            "story_file": match.group(7).strip(),
+            "story_file": extract_first_md_path(match.group(7).strip()) or "",
         }
     return registry
 
@@ -139,6 +173,9 @@ def main() -> int:
 
     for story_id, entry in registry.items():
         story_file_rel = str(entry["story_file"])
+        if not story_file_rel:
+            add_issue(issues, "blocker", "story_files", f"{story_id} does not expose a valid Story File path in the feature overview")
+            continue
         story_file = (feature_dir / story_file_rel.replace("./", "", 1)).resolve()
         if not story_file.exists():
             add_issue(issues, "blocker", "story_files", f"Referenced story file does not exist: {story_file_rel}")
@@ -159,23 +196,23 @@ def main() -> int:
         if story_feature_id != feature_id:
             add_issue(issues, "blocker", "story_mirror", f"{story_id} has mismatched Feature ID in Linked Feature Context", story_feature_id)
 
-        overview_path = find_first(OVERVIEW_FILE_LINE_RE, story_text)
+        overview_path = extract_first_md_path(find_first(OVERVIEW_FILE_LINE_RE, story_text) or "")
         if overview_path != expected_overview_path:
             add_issue(issues, "blocker", "story_mirror", f"{story_id} has mismatched Feature Overview File", overview_path)
 
-        design_ref_path = find_first(DESIGN_REF_LINE_RE, story_text)
+        design_ref_path = extract_first_md_path(find_first(DESIGN_REF_LINE_RE, story_text) or "")
         if design_ref_path != expected_design_ref_path:
             add_issue(issues, "blocker", "story_mirror", f"{story_id} has mismatched Feature Design Reference File", design_ref_path)
 
-        feedback_path = find_first(FEEDBACK_LOG_LINE_RE, story_text)
+        feedback_path = extract_first_md_path(find_first(FEEDBACK_LOG_LINE_RE, story_text) or "")
         if feedback_path != expected_feedback_path:
             add_issue(issues, "blocker", "story_mirror", f"{story_id} has mismatched Feature Feedback Log", feedback_path)
 
-        change_path = find_first(CHANGE_LOG_LINE_RE, story_text)
+        change_path = extract_first_md_path(find_first(CHANGE_LOG_LINE_RE, story_text) or "")
         if change_path != expected_change_path:
             add_issue(issues, "blocker", "story_mirror", f"{story_id} has mismatched Feature Change Log", change_path)
 
-        diagrams_path = find_first(DIAGRAMS_LOG_LINE_RE, story_text)
+        diagrams_path = extract_first_md_path(find_first(DIAGRAMS_LOG_LINE_RE, story_text) or "")
         if diagrams_path != expected_diagrams_path:
             add_issue(issues, "blocker", "story_mirror", f"{story_id} has mismatched Feature Diagrams Log", diagrams_path)
 
@@ -196,12 +233,16 @@ def main() -> int:
             resolved = (story_file.parent / rel_path).resolve()
             if not resolved.exists():
                 add_issue(issues, "blocker", "relative_links", f"Broken relative path in {story_id}", rel_path)
+        if REFERENCE_STYLE_LINK_DEF_RE.search(story_text):
+            add_issue(issues, "warning", "link_style", f"{story_id} uses reference-style Markdown links; use basic inline links instead")
 
     for rel_match in RELATIVE_MD_PATH_RE.finditer(overview_text):
         rel_path = rel_match.group("path")
         resolved = (feature_dir / rel_path.replace("./", "", 1)).resolve() if rel_path.startswith("./") else (overview_file.parent / rel_path).resolve()
         if not resolved.exists():
             add_issue(issues, "blocker", "relative_links", "Broken relative path in feature overview", rel_path)
+    if REFERENCE_STYLE_LINK_DEF_RE.search(overview_text):
+        add_issue(issues, "warning", "link_style", "Feature overview uses reference-style Markdown links; use basic inline links instead")
 
     design_reference_text = design_reference_file.read_text(encoding="utf-8") if design_reference_file.exists() else ""
     for rel_match in RELATIVE_MD_PATH_RE.finditer(design_reference_text):
@@ -209,6 +250,8 @@ def main() -> int:
         resolved = (design_reference_file.parent / rel_path).resolve()
         if not resolved.exists():
             add_issue(issues, "blocker", "relative_links", "Broken relative path in feature design reference", rel_path)
+    if REFERENCE_STYLE_LINK_DEF_RE.search(design_reference_text):
+        add_issue(issues, "warning", "link_style", "Feature design reference uses reference-style Markdown links; use basic inline links instead")
 
     for resource_file in required_resource_files:
         if not resource_file.exists():
@@ -219,6 +262,8 @@ def main() -> int:
             resolved = (resource_file.parent / rel_path).resolve()
             if not resolved.exists():
                 add_issue(issues, "blocker", "relative_links", f"Broken relative path in {resource_file.name}", rel_path)
+        if REFERENCE_STYLE_LINK_DEF_RE.search(resource_text):
+            add_issue(issues, "warning", "link_style", f"{resource_file.name} uses reference-style Markdown links; use basic inline links instead")
 
     blocker_count = sum(1 for issue in issues if issue["severity"] == "blocker")
     warning_count = sum(1 for issue in issues if issue["severity"] == "warning")

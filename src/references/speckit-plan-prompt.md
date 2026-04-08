@@ -8,7 +8,7 @@ Requires a completed `story-[N]-full-details.md` (from `references/user-story-te
 
 Generate a `story-[N]-spec-plan.md` file for the Spec-Kit `/speckit.plan` workflow. The output captures the technical implementation context of a story in a prompt-oriented format ready for Spec-Kit consumption.
 
-**File output path:** When file output is active, write this as `story-[N]-spec-plan.md`, for example `story-001-spec-plan.md`, in the same story folder as the source story full-details file and specify prompt file (see SKILL.md **File output rules**). Prepend YAML front-matter with `source_story` and `source_specify` pointing to the sibling files via relative paths. Preserve feature-relative linking from the story's Linked Feature Context block.
+**File output path:** When file output is active, write this as `story-[N]-spec-plan.md`, for example `story-001-spec-plan.md`, in the same story folder as the source story full-details file and specify prompt file (see SKILL.md **File output rules**). Prepend YAML front-matter with `source_story` and `source_specify` pointing to the sibling files via relative paths. In the human-readable body, use basic inline Markdown links rather than reference-style links. Preserve feature-relative linking from the story's Linked Feature Context block.
 
 **Spec-Kit repository path convention (if also using Spec-Kit CLI):** `specs/{feature-slug}/`
 *(Replace `{feature-slug}` with a lowercase kebab-case name matching the Story ID or feature title — e.g., `specs/check-out-end-workday/`)*
@@ -47,7 +47,12 @@ source_feature_overview: "../feature-001-overview.md"
 
 # {Story Title} — Technical Plan Context
 
-Spec: ./story-001-spec-specify-prompt.md
+## References
+- Source story: [Story Full Details](./story-001-full-details.md)
+- Specify prompt: [Specify Prompt](./story-001-spec-specify-prompt.md)
+- Feature overview: [Feature Overview](../feature-001-overview.md)
+
+Spec: [Specify Prompt](./story-001-spec-specify-prompt.md)
 
 ## Data Model
 {Data contract from Section 7 — fields, types, validations, required/optional flags}

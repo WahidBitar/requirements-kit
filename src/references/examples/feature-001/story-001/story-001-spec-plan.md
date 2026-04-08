@@ -6,7 +6,12 @@ source_feature_overview: "../feature-001-overview.md"
 
 # Submit maintenance request — Technical Plan Context
 
-Spec: ./story-001-spec-specify-prompt.md
+## References
+- Source story: [Story 001 Full Details](./story-001-full-details.md)
+- Specify prompt: [Story 001 Specify Prompt](./story-001-spec-specify-prompt.md)
+- Feature overview: [Feature Overview](../feature-001-overview.md)
+
+Spec: [Story 001 Specify Prompt](./story-001-spec-specify-prompt.md)
 
 ## Data Model
 - `MaintenanceRequest`: category, description, preferred_contact_method, access_notes, status, request_id

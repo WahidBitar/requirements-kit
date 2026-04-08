@@ -7,6 +7,11 @@
 - **Purpose:** Minimal placeholder diagram for validator testing.
 - **Source:** Example pack
 
+### Related Links
+- [Feature Overview](../feature-002-overview.md)
+- [Feature Design Reference](../feature-002-design-reference.md)
+- [Story 001 Full Details](../story-001/story-001-full-details.md)
+
 ### Diagram
 ```mermaid
 flowchart TD

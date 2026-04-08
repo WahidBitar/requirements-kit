@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Feature ID / Title** | `feature-001` — `Resident Maintenance Intake` |
 | **Status** | Draft |
-| **Source Overview File** | `./feature-001-overview.md` |
+| **Source Overview File** | [Feature Overview](./feature-001-overview.md) |
 | **Primary Design Owner** | Design lead — Mariam Adel |
 
 ## 2) Shared UX Goals & Principles
@@ -69,15 +69,15 @@
 
 | Asset / Reference | Type | Path / Link | How to Use It |
 | :--- | :--- | :--- | :--- |
-| Shared flow diagram | Mermaid | `./feature-001-resources/diagrams.md` | Use as the canonical cross-story flow reference |
-| Feedback notes | Markdown | `./feature-001-resources/feedback-notes.md` | Apply confirmed UX feedback before sending story prompts |
+| Shared flow diagram | Mermaid | [Diagrams](./feature-001-resources/diagrams.md) | Use as the canonical cross-story flow reference |
+| Feedback notes | Markdown | [Feedback Notes](./feature-001-resources/feedback-notes.md) | Apply confirmed UX feedback before sending story prompts |
 
 ## 9) Story Consumption Map
 
 | Story ID | Consumes From This File | Story Output File | Notes |
 | :--- | :--- | :--- | :--- |
-| `story-001` | Request form shell, status banner, resident-friendly microcopy | `./story-001/story-001-design-prompt.md` | Request entry and confirmation states |
-| `story-002` | Request details view, photo thumbnail grid, upload-state feedback rules | `./story-002/story-002-design-prompt.md` | Photo attach and upload error states |
+| `story-001` | Request form shell, status banner, resident-friendly microcopy | [Story 001 Design Prompt](./story-001/story-001-design-prompt.md) | Request entry and confirmation states |
+| `story-002` | Request details view, photo thumbnail grid, upload-state feedback rules | [Story 002 Design Prompt](./story-002/story-002-design-prompt.md) | Photo attach and upload error states |
 
 ## 10) Open Questions & Follow-Ups
 

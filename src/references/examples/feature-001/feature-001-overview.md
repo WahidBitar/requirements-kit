@@ -13,10 +13,10 @@
 | **Feature Folder** | `./` |
 
 **Linked feature files**
-- **Design reference:** `./feature-001-design-reference.md`
-- **Feedback log:** `./feature-001-resources/feedback-notes.md`
-- **Change log / review log:** `./feature-001-resources/change-requests.md`
-- **Diagrams log:** `./feature-001-resources/diagrams.md`
+- **Design reference:** [Feature Design Reference](./feature-001-design-reference.md)
+- **Feedback log:** [Feedback Notes](./feature-001-resources/feedback-notes.md)
+- **Change log / review log:** [Change Requests](./feature-001-resources/change-requests.md)
+- **Diagrams log:** [Diagrams](./feature-001-resources/diagrams.md)
 
 ## 2) Goal & Value
 
@@ -71,8 +71,8 @@
 
 | Story ID | Story Title | Outcome | Status | Depends On | Related Stories | Story File |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `story-001` | Submit maintenance request | Resident creates a structured request with enough information for first-pass triage | Ready for Review | `None` | `story-002` | `./story-001/story-001-full-details.md` |
-| `story-002` | Attach photos to maintenance request | Resident adds supporting photos to improve issue clarity without blocking the base request flow | Draft | `story-001` | `story-001` | `./story-002/story-002-full-details.md` |
+| `story-001` | Submit maintenance request | Resident creates a structured request with enough information for first-pass triage | Ready for Review | `None` | `story-002` | [Story 001 Full Details](./story-001/story-001-full-details.md) |
+| `story-002` | Attach photos to maintenance request | Resident adds supporting photos to improve issue clarity without blocking the base request flow | Draft | `story-001` | `story-001` | [Story 002 Full Details](./story-002/story-002-full-details.md) |
 
 ## 6) Cross-Story Dependency Matrix
 
@@ -115,14 +115,14 @@
 
 | Artifact | Path | Notes |
 | :--- | :--- | :--- |
-| Feature design reference | `./feature-001-design-reference.md` | Shared source of design truth |
-| Feedback notes | `./feature-001-resources/feedback-notes.md` | Workshop and stakeholder notes |
-| Change requests | `./feature-001-resources/change-requests.md` | Critique and rewrite requests |
-| Diagrams | `./feature-001-resources/diagrams.md` | Shared flow diagrams |
+| Feature design reference | [Feature Design Reference](./feature-001-design-reference.md) | Shared source of design truth |
+| Feedback notes | [Feedback Notes](./feature-001-resources/feedback-notes.md) | Workshop and stakeholder notes |
+| Change requests | [Change Requests](./feature-001-resources/change-requests.md) | Critique and rewrite requests |
+| Diagrams | [Diagrams](./feature-001-resources/diagrams.md) | Shared flow diagrams |
 
 ### Story Artifact Index
 
 | Story ID | Full Details | Design Prompt | Specify Prompt | Plan Prompt |
 | :--- | :--- | :--- | :--- | :--- |
-| `story-001` | `./story-001/story-001-full-details.md` | `./story-001/story-001-design-prompt.md` | `./story-001/story-001-spec-specify-prompt.md` | `./story-001/story-001-spec-plan.md` |
-| `story-002` | `./story-002/story-002-full-details.md` | `./story-002/story-002-design-prompt.md` | `./story-002/story-002-spec-specify-prompt.md` | `./story-002/story-002-spec-plan.md` |
+| `story-001` | [Story 001 Full Details](./story-001/story-001-full-details.md) | [Story 001 Design Prompt](./story-001/story-001-design-prompt.md) | [Story 001 Specify Prompt](./story-001/story-001-spec-specify-prompt.md) | [Story 001 Plan Prompt](./story-001/story-001-spec-plan.md) |
+| `story-002` | [Story 002 Full Details](./story-002/story-002-full-details.md) | [Story 002 Design Prompt](./story-002/story-002-design-prompt.md) | [Story 002 Specify Prompt](./story-002/story-002-spec-specify-prompt.md) | [Story 002 Plan Prompt](./story-002/story-002-spec-plan.md) |

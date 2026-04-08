@@ -11,7 +11,7 @@ Before filling this template:
 1. Reuse this file for cross-story flows, shared screens, shared components, and global design constraints.
 2. Keep story-specific prompt wording out of this file unless it applies across multiple stories.
 3. If a design detail applies to only one story, keep it in that story's `story-[N]-design-prompt.md`.
-4. Use relative links from the feature folder.
+4. Use basic inline Markdown links for local markdown references, for example `[Feature Overview](./feature-[N]-overview.md)`. Do not use reference-style links.
 5. Mark unconfirmed design decisions as `⚠️ TBD — confirm with design lead`.
 
 ---
@@ -22,7 +22,7 @@ Before filling this template:
 | :--- | :--- |
 | **Feature ID / Title** | `feature-[N]` — `[Feature title]` *(required)* |
 | **Status** | *(Draft / Reviewed / Approved / Needs Update)* |
-| **Source Overview File** | `./feature-[N]-overview.md` |
+| **Source Overview File** | [Feature Overview](./feature-[N]-overview.md) |
 | **Primary Design Owner** | *(person or role; `TBD` if unknown)* |
 
 ---
@@ -97,7 +97,7 @@ Use this section to show which shared design decisions each story consumes.
 
 | Story ID | Consumes From This File | Story Output File | Notes |
 | :--- | :--- | :--- | :--- |
-| `story-001` | *(screens, components, or rules referenced)* | `./story-001/story-001-design-prompt.md` | *(optional)* |
+| `story-001` | *(screens, components, or rules referenced)* | [Story 001 Design Prompt](./story-001/story-001-design-prompt.md) | *(optional)* |
 
 ---
 

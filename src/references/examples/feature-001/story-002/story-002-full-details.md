@@ -13,7 +13,7 @@
 | **Assumptions** | Residents upload photos from a mobile device in most cases |
 
 **Links**
-- Designs / wireframes: `../feature-001-design-reference.md`
+- Designs / wireframes: [Feature Design Reference](../feature-001-design-reference.md)
 - Related docs / policies: Media upload policy v2
 - API docs / contracts: Object storage upload API v1
 
@@ -157,7 +157,7 @@
 
 ## 9) Design & Technical Context
 
-- **Design assets**: `../feature-001-design-reference.md`
+- **Design assets**: [Feature Design Reference](../feature-001-design-reference.md)
 - **Technical notes / constraints**: Reuse the resident portal request shell and existing attachment upload component if compatible.
 - **Architecture notes**: Attachments remain linked to the resident-ops request domain model; do not create a separate resident media service in this story.
 
@@ -240,12 +240,12 @@ Feature: Attach photos to maintenance request
 
 ### Linked Feature Context
 - **Feature ID:** `feature-001`
-- **Feature Overview File:** `../feature-001-overview.md`
-- **Feature Design Reference File:** `../feature-001-design-reference.md`
-- **Feature Feedback Log:** `../feature-001-resources/feedback-notes.md`
-- **Feature Change Log:** `../feature-001-resources/change-requests.md`
-- **Feature Diagrams Log:** `../feature-001-resources/diagrams.md`
-- **Related Stories:** `../story-001/story-001-full-details.md`
+- **Feature Overview File:** [Feature Overview](../feature-001-overview.md)
+- **Feature Design Reference File:** [Feature Design Reference](../feature-001-design-reference.md)
+- **Feature Feedback Log:** [Feature Feedback Log](../feature-001-resources/feedback-notes.md)
+- **Feature Change Log:** [Feature Change Log](../feature-001-resources/change-requests.md)
+- **Feature Diagrams Log:** [Feature Diagrams Log](../feature-001-resources/diagrams.md)
+- **Related Stories:** [Story 001 Full Details](../story-001/story-001-full-details.md)
 
 ### Stack & File Constraints
 - **Tech stack constraints:** Reuse the existing resident portal request shell and object-storage upload integration pattern.
@@ -258,8 +258,8 @@ Feature: Attach photos to maintenance request
 
 ### Linked Design Prompt
 - **Design Prompt ID:** DP-002
-- **Design Prompt File:** `./story-002-design-prompt.md`
+- **Design Prompt File:** [Story 002 Design Prompt](./story-002-design-prompt.md)
 
 ### Linked Spec-Kit Prompts
-- **Specify File:** `./story-002-spec-specify-prompt.md`
-- **Plan File:** `./story-002-spec-plan.md`
+- **Specify File:** [Story 002 Specify Prompt](./story-002-spec-specify-prompt.md)
+- **Plan File:** [Story 002 Plan Prompt](./story-002-spec-plan.md)

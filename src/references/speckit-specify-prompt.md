@@ -8,7 +8,7 @@ Requires a completed `story-[N]-full-details.md` (from `references/user-story-te
 
 Generate a `story-[N]-spec-specify-prompt.md` file for the Spec-Kit `/speckit.specify` workflow. The output captures the behavioral specification of a story in a prompt-oriented format ready for Spec-Kit consumption.
 
-**File output path:** When file output is active, write this as `story-[N]-spec-specify-prompt.md`, for example `story-001-spec-specify-prompt.md`, in the same story folder as the source `story-[N]-full-details.md` (see SKILL.md **File output rules**). Prepend YAML front-matter with `source_story` pointing to the story full-details file via relative path. Preserve feature-relative linking from the story's Linked Feature Context block.
+**File output path:** When file output is active, write this as `story-[N]-spec-specify-prompt.md`, for example `story-001-spec-specify-prompt.md`, in the same story folder as the source `story-[N]-full-details.md` (see SKILL.md **File output rules**). Prepend YAML front-matter with `source_story` pointing to the story full-details file via relative path. In the human-readable body, use basic inline Markdown links rather than reference-style links. Preserve feature-relative linking from the story's Linked Feature Context block.
 
 **Spec-Kit repository path convention (if also using Spec-Kit CLI):** `specs/{feature-slug}/`
 *(Replace `{feature-slug}` with a lowercase kebab-case name matching the Story ID or feature title — e.g., `specs/check-out-end-workday/`)*
@@ -51,6 +51,10 @@ source_feature_overview: "../feature-001-overview.md"
 ---
 
 # {Story Title} — Behavioral Specification
+
+## References
+- Source story: [Story Full Details](./story-001-full-details.md)
+- Feature overview: [Feature Overview](../feature-001-overview.md)
 
 ## Overview
 {One-sentence problem statement derived from Section 2 narrative}

@@ -2,14 +2,14 @@
 
 Use this structure when reviewing an existing story, acceptance criteria set, or rough requirement.
 
-When file output is active, append the completed review as a dated entry in `feature-[N]-resources/change-requests.md` by default instead of creating a standalone review file. Keep the structure below inside that entry.
+When file output is active, append the completed review as a dated entry in `feature-[N]-resources/change-requests.md` by default instead of creating a standalone review file. Keep the structure below inside that entry and use basic inline Markdown links for local artifact references.
 
 ## 0) Review Entry Metadata
 
 - **Entry ID:** `CR-[NNN]`
 - **Feature:** `feature-[NNN]`
 - **Story:** `story-[NNN]` / `None`
-- **Reviewed Artifact:** relative path to the artifact under review
+- **Reviewed Artifact:** basic inline Markdown link to the artifact under review
 - **Status:** `Open` / `Accepted` / `Deferred` / `Closed`
 - **Severity:** `minor` / `major` / `blocker`
 

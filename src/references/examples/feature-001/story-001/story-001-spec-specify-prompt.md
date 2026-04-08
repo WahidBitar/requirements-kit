@@ -5,6 +5,10 @@ source_feature_overview: "../feature-001-overview.md"
 
 # Submit maintenance request — Behavioral Specification
 
+## References
+- Source story: [Story 001 Full Details](./story-001-full-details.md)
+- Feature overview: [Feature Overview](../feature-001-overview.md)
+
 ## Overview
 Residents need a structured way to submit maintenance issues so property staff can triage them without repeated follow-up.
 

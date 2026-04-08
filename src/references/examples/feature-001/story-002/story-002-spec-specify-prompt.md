@@ -5,6 +5,10 @@ source_feature_overview: "../feature-001-overview.md"
 
 # Attach photos to maintenance request — Behavioral Specification
 
+## References
+- Source story: [Story 002 Full Details](./story-002-full-details.md)
+- Feature overview: [Feature Overview](../feature-001-overview.md)
+
 ## Overview
 Residents need to attach supporting photos to a maintenance request so staff can understand the issue faster without manual follow-up.
 

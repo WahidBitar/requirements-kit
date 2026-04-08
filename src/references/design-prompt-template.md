@@ -14,6 +14,7 @@ This template structures the information needed to generate a high-quality AI de
 5. Reuse shared decisions from `feature-[N]-design-reference.md` instead of duplicating them unless the target AI tool needs the detail inline.
 6. After completing Sections 1–11, assemble the tiered prompts in Section 12 (Screen → Component → Micro-interaction) by combining the filled sections into copy-paste-ready blocks.
 7. Review assembled prompts against Section 14 (Common Failure Modes) before sending to any AI tool.
+8. Use basic inline Markdown links for local artifact references. Do not use reference-style links.
 
 ---
 
@@ -23,14 +24,14 @@ This template structures the information needed to generate a high-quality AI de
 | :--- | :--- |
 | **Prompt ID** | `DP-[NNN]` *(required — sequential within the project)* |
 | **Feature ID / Path** | `feature-[NNN]` *(required — e.g., `feature-001`)* |
-| **Primary Story File** | *(required — e.g., `./story-001-full-details.md`)* |
-| **Related Story Files** | *(optional — e.g., `../story-002/story-002-full-details.md`; write `None` if none)* |
-| **Linked Feature Overview** | *(required — e.g., `../feature-001-overview.md`)* |
-| **Linked Feature Design Reference** | *(required — e.g., `../feature-001-design-reference.md`)* |
+| **Primary Story File** | *(required — e.g., `[Story 001 Full Details](./story-001-full-details.md)`)* |
+| **Related Story Files** | *(optional — e.g., `[Story 002 Full Details](../story-002/story-002-full-details.md)`; write `None` if none)* |
+| **Linked Feature Overview** | *(required — e.g., `[Feature Overview](../feature-001-overview.md)`)* |
+| **Linked Feature Design Reference** | *(required — e.g., `[Feature Design Reference](../feature-001-design-reference.md)`)* |
 | **Design Title** | *(required — descriptive name, e.g., "Expense Report Submission Flow")* |
 | **Target Tool** | *(required — pick one or more: Figma Make / Figma First Draft / Google Stitch / Tool-agnostic / Other: [specify] — see Appendix A for tool-specific constraints)* |
 | **Design Scope** | *(required — pick one: Single Screen / Multi-Screen Flow / Component / Full Feature)* |
-| **Output File** | *(auto-filled when file output is active — story-local path such as `./story-001-design-prompt.md`)* |
+| **Output File** | *(auto-filled when file output is active — story-local inline link such as `[Story 001 Design Prompt](./story-001-design-prompt.md)`)* |
 | **Status** | *(pick one: Draft / Ready for Designer Review / Designer Approved / Prompt Sent)* |
 
 ### Story–Prompt Context Map

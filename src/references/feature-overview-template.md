@@ -10,7 +10,7 @@ Before filling this template:
 2. Keep story rows in backlog order.
 3. Treat this file as canonical for story order, shared resources, shared design references, and cross-story relationships.
 4. If any story file disagrees with this overview, update the story file to match this overview.
-5. Use relative paths from the feature folder, for example `./story-001/story-001-full-details.md`.
+5. Use basic inline Markdown links for human-facing references, for example `[Story 001 Full Details](./story-001/story-001-full-details.md)`. Do not use reference-style links.
 6. Never invent missing rules, dependencies, or scope. Use `⚠️ TBD — ...` for anything unconfirmed.
 
 ---
@@ -28,10 +28,10 @@ Before filling this template:
 | **Feature Folder** | `./` |
 
 **Linked feature files**
-- **Design reference:** `./feature-[N]-design-reference.md`
-- **Feedback log:** `./feature-[N]-resources/feedback-notes.md`
-- **Change log / review log:** `./feature-[N]-resources/change-requests.md`
-- **Diagrams log:** `./feature-[N]-resources/diagrams.md`
+- **Design reference:** [Feature Design Reference](./feature-[N]-design-reference.md)
+- **Feedback log:** [Feedback Notes](./feature-[N]-resources/feedback-notes.md)
+- **Change log / review log:** [Change Requests](./feature-[N]-resources/change-requests.md)
+- **Diagrams log:** [Diagrams](./feature-[N]-resources/diagrams.md)
 
 ---
 
@@ -76,11 +76,11 @@ Before filling this template:
 
 ## 5) Story Map & Backlog
 
-One row per story. Keep rows in priority / implementation order. `Story File` is required. `Depends On` and `Related Stories` must use story IDs such as `story-001` or `None`.
+One row per story. Keep rows in priority / implementation order. `Story File` is required and should use a basic inline Markdown link. `Depends On` and `Related Stories` must use story IDs such as `story-001` or `None`.
 
 | Story ID | Story Title | Outcome | Status | Depends On | Related Stories | Story File |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `story-001` | *(required)* | *(required)* | *(Draft / Ready / etc.)* | `None` | `None` | `./story-001/story-001-full-details.md` |
+| `story-001` | *(required)* | *(required)* | *(Draft / Ready / etc.)* | `None` | `None` | [Story 001 Full Details](./story-001/story-001-full-details.md) |
 
 ---
 
@@ -128,17 +128,17 @@ List only real dependencies or sequencing relationships. If none exist, write `N
 
 ## 9) Shared Artifact Index
 
-These paths are maintained from the feature folder. If a derivative artifact has not been produced yet, write `None`.
+These paths are maintained from the feature folder. Use basic inline Markdown links for generated artifacts. If a derivative artifact has not been produced yet, write `None`.
 
 | Artifact | Path | Notes |
 | :--- | :--- | :--- |
-| Feature design reference | `./feature-[N]-design-reference.md` | *(required)* |
-| Feedback notes | `./feature-[N]-resources/feedback-notes.md` | *(required)* |
-| Change requests | `./feature-[N]-resources/change-requests.md` | *(required)* |
-| Diagrams | `./feature-[N]-resources/diagrams.md` | *(required)* |
+| Feature design reference | [Feature Design Reference](./feature-[N]-design-reference.md) | *(required)* |
+| Feedback notes | [Feedback Notes](./feature-[N]-resources/feedback-notes.md) | *(required)* |
+| Change requests | [Change Requests](./feature-[N]-resources/change-requests.md) | *(required)* |
+| Diagrams | [Diagrams](./feature-[N]-resources/diagrams.md) | *(required)* |
 
 ### Story Artifact Index
 
 | Story ID | Full Details | Design Prompt | Specify Prompt | Plan Prompt |
 | :--- | :--- | :--- | :--- | :--- |
-| `story-001` | `./story-001/story-001-full-details.md` | `./story-001/story-001-design-prompt.md` | `./story-001/story-001-spec-specify-prompt.md` | `./story-001/story-001-spec-plan.md` |
+| `story-001` | [Story 001 Full Details](./story-001/story-001-full-details.md) | [Story 001 Design Prompt](./story-001/story-001-design-prompt.md) | [Story 001 Specify Prompt](./story-001/story-001-spec-specify-prompt.md) | [Story 001 Plan Prompt](./story-001/story-001-spec-plan.md) |

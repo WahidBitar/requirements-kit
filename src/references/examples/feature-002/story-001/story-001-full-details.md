@@ -13,7 +13,7 @@
 | **Assumptions** | Coordinators review the queue during business hours |
 
 **Links** *(write "None" for any link type that does not yet exist)*
-- Designs / wireframes: `../feature-002-design-reference.md`
+- Designs / wireframes: [Feature Design Reference](../feature-002-design-reference.md)
 - Related docs / policies: None
 - API docs / contracts: None
 
@@ -139,7 +139,7 @@ N/A — single role, no permission matrix needed
 
 ## 9) Design & Technical Context
 
-- **Design assets** *(Figma / wireframes — link or description)*: `../feature-002-design-reference.md`
+- **Design assets** *(Figma / wireframes — link or description)*: [Feature Design Reference](../feature-002-design-reference.md)
 - **Technical notes / constraints** *(e.g., must use existing auth library, max payload 10MB)*: Use current coordinator UI shell
 - **Architecture notes** *(e.g., async processing required, must be idempotent, read replica usage)*: Read-only queue view
 
@@ -209,11 +209,11 @@ Feature: Review unresolved maintenance requests
 
 ### Linked Feature Context
 - **Feature ID:** `feature-002`
-- **Feature Overview File:** `../feature-002-overview.md`
-- **Feature Design Reference File:** `../feature-002-design-reference.md`
-- **Feature Feedback Log:** `../feature-002-resources/feedback-notes.md`
-- **Feature Change Log:** `../feature-002-resources/change-requests.md`
-- **Feature Diagrams Log:** `../feature-002-resources/diagrams.md`
+- **Feature Overview File:** [Feature Overview](../feature-002-overview.md)
+- **Feature Design Reference File:** [Feature Design Reference](../feature-002-design-reference.md)
+- **Feature Feedback Log:** [Feature Feedback Log](../feature-002-resources/feedback-notes.md)
+- **Feature Change Log:** [Feature Change Log](../feature-002-resources/change-requests.md)
+- **Feature Diagrams Log:** [Feature Diagrams Log](../feature-002-resources/diagrams.md)
 - **Related Stories:** None
 
 ### Stack & File Constraints

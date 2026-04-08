@@ -2,6 +2,8 @@
 
 Use this guide when creating or updating the appendable logs under `feature-[N]-resources/`.
 
+Use basic inline Markdown links for local artifact references, for example `[Feature Overview](../feature-001-overview.md)`. Do not use reference-style links.
+
 ## Purpose
 
 These files are shared feature-level logs, not one-shot deliverables:
@@ -27,6 +29,11 @@ Recommended structure:
 - **Story:** `story-001` or `None`
 - **Source:** *(stakeholder, workshop, call, async comment, etc.)*
 - **Summary:** *(1-2 lines)*
+
+### Related Links
+- [Feature Overview](../feature-001-overview.md)
+- [Feature Design Reference](../feature-001-design-reference.md)
+- [Related Story Full Details](../story-001/story-001-full-details.md) or `None`
 
 ### Notes
 - 
@@ -57,9 +64,13 @@ Recommended structure:
 
 - **Feature:** `feature-001`
 - **Story:** `story-001` or `None`
-- **Reviewed Artifact:** `../story-001/story-001-full-details.md`
+- **Reviewed Artifact:** [Story 001 Full Details](../story-001/story-001-full-details.md)
 - **Status:** `Open` / `Accepted` / `Deferred` / `Closed`
 - **Severity:** `minor` / `major` / `blocker`
+
+### Related Links
+- [Feature Overview](../feature-001-overview.md)
+- [Feature Design Reference](../feature-001-design-reference.md)
 
 ### Request Summary
 - 
@@ -97,6 +108,11 @@ Recommended structure:
 - **Applies To:** `story-001`, `story-002`, or `feature-level`
 - **Purpose:** *(what this diagram explains)*
 - **Source:** *(workshop, stakeholder, BA draft, etc.)*
+
+### Related Links
+- [Feature Overview](../feature-001-overview.md)
+- [Feature Design Reference](../feature-001-design-reference.md)
+- [Related Story Full Details](../story-001/story-001-full-details.md) or `None`
 
 ### Diagram
 ```mermaid

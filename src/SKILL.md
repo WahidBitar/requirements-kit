@@ -88,10 +88,11 @@ Apply these rules only when the user asks for files, or when working in a file-b
   - `story-[N]-spec-plan.md`
 - Story numbering resets per feature.
 - Update existing files in place instead of recreating the whole tree unless the user explicitly asks for a reset.
+- Use basic inline Markdown links for human-readable references, for example `[Feature Overview](../feature-001-overview.md)`. Do not use reference-style links.
 - Always use relative paths from the current file, for example:
-  - from a story folder to the feature overview: `../feature-001-overview.md`
-  - from a story folder to the shared design reference: `../feature-001-design-reference.md`
-  - from a story folder to the feedback log: `../feature-001-resources/feedback-notes.md`
+  - from a story folder to the feature overview: `[Feature Overview](../feature-001-overview.md)`
+  - from a story folder to the shared design reference: `[Feature Design Reference](../feature-001-design-reference.md)`
+  - from a story folder to the feedback log: `[Feature Feedback Log](../feature-001-resources/feedback-notes.md)`
 
 ## Relationship maintenance rules
 

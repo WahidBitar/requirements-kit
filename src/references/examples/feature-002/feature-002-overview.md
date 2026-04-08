@@ -13,10 +13,10 @@
 | **Feature Folder** | `./` |
 
 **Linked feature files**
-- **Design reference:** `./feature-002-design-reference.md`
-- **Feedback log:** `./feature-002-resources/feedback-notes.md`
-- **Change log / review log:** `./feature-002-resources/change-requests.md`
-- **Diagrams log:** `./feature-002-resources/diagrams.md`
+- **Design reference:** [Feature Design Reference](./feature-002-design-reference.md)
+- **Feedback log:** [Feedback Notes](./feature-002-resources/feedback-notes.md)
+- **Change log / review log:** [Change Requests](./feature-002-resources/change-requests.md)
+- **Diagrams log:** [Diagrams](./feature-002-resources/diagrams.md)
 
 ## 2) Goal & Value
 
@@ -55,7 +55,7 @@
 
 | Story ID | Story Title | Outcome | Status | Depends On | Related Stories | Story File |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `story-001` | Review unresolved maintenance requests | Coordinator sees the review queue and request state | Draft | `story-002` | `story-002` | `./story-001/story-001-full-details.md` |
+| `story-001` | Review unresolved maintenance requests | Coordinator sees the review queue and request state | Draft | `story-002` | `story-002` | [Story 001 Full Details](./story-001/story-001-full-details.md) |
 
 ## 6) Cross-Story Dependency Matrix
 
@@ -95,13 +95,13 @@
 
 | Artifact | Path | Notes |
 | :--- | :--- | :--- |
-| Feature design reference | `./feature-002-design-reference.md` | Shared source of design truth |
-| Feedback notes | `./feature-002-resources/feedback-notes.md` | Workshop notes |
-| Change requests | `./feature-002-resources/change-requests.md` | Critique and rewrite requests |
-| Diagrams | `./feature-002-resources/diagrams.md` | Shared flow diagrams |
+| Feature design reference | [Feature Design Reference](./feature-002-design-reference.md) | Shared source of design truth |
+| Feedback notes | [Feedback Notes](./feature-002-resources/feedback-notes.md) | Workshop notes |
+| Change requests | [Change Requests](./feature-002-resources/change-requests.md) | Critique and rewrite requests |
+| Diagrams | [Diagrams](./feature-002-resources/diagrams.md) | Shared flow diagrams |
 
 ### Story Artifact Index
 
 | Story ID | Full Details | Design Prompt | Specify Prompt | Plan Prompt |
 | :--- | :--- | :--- | :--- | :--- |
-| `story-001` | `./story-001/story-001-full-details.md` | `None` | `None` | `None` |
+| `story-001` | [Story 001 Full Details](./story-001/story-001-full-details.md) | `None` | `None` | `None` |

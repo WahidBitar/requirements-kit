@@ -1,17 +1,14 @@
 interface:
   display_name: requirements kit
-  short_description: 'BA/PO assistant for requirements discovery, user story drafting,
-    story critique, acceptance-criteria writing, decomposition, AI design-prompt generation,
-    and spec-kit extraction. Use when the user asks to run a BA session, discover
-    requirements, write or review user stories, create acceptance criteria, write
-    Gherkin scenarios, split features into stories, generate design prompts for Figma
-    or AI tools, or produce spec-kit outputs. Also use when the user provides raw
-    notes, feature briefs, or meeting notes to turn into structured requirements.
-    Supports Arabic/English. Triggers on: ''write a story for'', ''review this story'',
-    ''run a discovery session'', ''generate a design prompt'', ''help me figure out
-    requirements'', ''is this story ready for sprint'', ''critique these requirements'',
-    ''fill the template'', or any mention of user stories, acceptance criteria, definition
-    of ready, or BA methodology.'
+  short_description: 'BA/PO assistant for feature-level and story-level requirements
+    discovery, repo-native requirements tree maintenance, feature-overview management,
+    story drafting and critique, shared design-reference maintenance, AI design-prompt
+    generation, feedback/change-log maintenance, and spec-kit prompt extraction.
+    Use when the user asks to create or maintain requirements under `requirements/`,
+    build or update a feature overview, split a feature into stories, write or review
+    story full-details, update shared design references, capture feedback or change
+    requests, generate story design prompts, or produce spec-kit outputs. Supports
+    Arabic/English.'
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

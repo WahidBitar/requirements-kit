@@ -1,6 +1,6 @@
 # MODE 1 — Interactive Discovery: Full Methodology
 
-This reference file contains the complete 7-phase discovery methodology, facilitation rules, minimum-output gates, anti-patterns, workshop prompt bank, and session summary format. The Story Decomposition Signals, Self-Critique Pass, Story Writing Rules, and Story Quality Standard are defined in SKILL.md. The authoritative DoR/DoD checklists are in `references/user-story-template.md` Section 12.
+This reference file contains the complete 7-phase discovery methodology, facilitation rules, minimum-output gates, anti-patterns, workshop prompt bank, and session summary format. The Story Decomposition Signals, Self-Critique Pass, Story Writing Rules, and Story Quality Standard are defined in SKILL.md. The canonical feature output is `references/feature-overview-template.md`; the canonical story body is `references/user-story-template.md`.
 
 ---
 
@@ -59,7 +59,7 @@ When you detect vague language (see signals below), do not accept it. Use a foll
 
 ## Discovery Phases — Run in This Order
 
-Run all 7 phases per epic/feature. After each phase, output your summary of what was captured, then **STOP AND WAIT** for explicit user confirmation before proceeding to the next phase.
+Run all 7 phases per feature. After each phase, output your summary of what was captured, then **STOP AND WAIT** for explicit user confirmation before proceeding to the next phase.
 
 Do not skip phases. Missing one is where scope creep and bugs are born.
 
@@ -277,15 +277,22 @@ Security/privacy and Observability are **mandatory** for every story. Never skip
 
 ---
 
-## After the Session — Session Summary
+## After the Session — Feature Overview First
 
-After all 7 phases are confirmed, produce the Session Summary **immediately** — before writing any stories.
+After all 7 phases are confirmed, produce the feature overview **immediately** — before writing any story full-details files.
+
+Order of output:
+
+1. Draft `feature-[N]-overview.md` with the confirmed problem, scope, metrics, story map, dependencies, shared risks, and artifact index.
+2. Confirm the story map / backlog order in the feature overview.
+3. Draft `story-[N]-full-details.md` files only after the story split is confirmed.
+4. If the feature has shared UX or UI concerns, draft `feature-[N]-design-reference.md` before any story-level design prompts.
 
 **BA/PO action — human step after the session:** Within **24–48 hours**, send the produced summary to all stakeholders for **explicit confirmation** (reply or sign-off), and track unresolved items in the open questions log with an owner + target date.
 
 > Most rework comes from building on assumptions that were never confirmed.
 
-**Session Summary format:**
+**Feature overview seed format:**
 ```
 ## Session Summary — [Feature Name] — [Date]
 
@@ -314,6 +321,8 @@ After all 7 phases are confirmed, produce the Session Summary **immediately** �
 |---|---|---|---|
 
 ### Next step
+[ ] Feature overview drafted and saved
+[ ] Story map confirmed
 [ ] Stories drafted and sent for review by [date]
 [ ] Stakeholder confirmation received
 ```
@@ -356,10 +365,11 @@ Use this as a checklist of outputs per session. After all 7 phases, verify which
 | Data contract notes + integration list | After Phase 5 |
 | NFR checklist | After Phase 6 |
 | Dependency list + assumptions log | After Phase 7 |
-| Session Summary | After all 7 phases confirmed |
-| Story Map + prioritized backlog | Before story writing |
-| Completed story templates (one per story) | Before sprint planning |
-| Design prompts for AI design tools (optional, per screen/flow) | After stories confirmed, if UI is involved |
+| Feature overview | After all 7 phases confirmed |
+| Story Map + prioritized backlog | In the feature overview before story writing |
+| Story full-details files (one per story) | After the story split is confirmed |
+| Feature design reference (if UI is involved) | After feature overview, before story-level design prompts |
+| Story design prompts for AI design tools (optional, per story) | After story full-details and feature design reference are confirmed |
 
 ---
 

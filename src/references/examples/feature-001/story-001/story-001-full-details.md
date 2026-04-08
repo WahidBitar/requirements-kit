@@ -2,8 +2,8 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Story ID / Title** | `US-142` — `Submit maintenance request` |
-| **Epic / Module** | Resident Operations |
+| **Story ID / Title** | `story-001` — `Submit maintenance request` |
+| **Module** | Resident Operations |
 | **Priority** | 2-High |
 | **Story Points** | 5 |
 | **Target Release** | Q2 2026 |
@@ -13,7 +13,7 @@
 | **Assumptions** | Residents are already authenticated in the portal |
 
 **Links**
-- Designs / wireframes: None
+- Designs / wireframes: `../feature-001-design-reference.md`
 - Related docs / policies: Maintenance intake policy v3
 - API docs / contracts: Notification API v2
 
@@ -42,7 +42,7 @@
 
 ### Out of Scope / Non-Goals
 - Technician scheduling
-- Resident payment disputes
+- Photo upload
 
 ## 4) Actors & Permissions
 
@@ -127,7 +127,7 @@
 
 ### Performance
 - Latency target: p95 form submission under 800 ms excluding notification retry.
-- Throughput / volume expectations: up to 2,000 requests per day across the portfolio.
+- Throughput / volume expectations: Up to 2,000 requests per day across the portfolio.
 
 ### Reliability
 - Timeouts: Notification API timeout 3 seconds.
@@ -155,7 +155,7 @@
 
 ## 9) Design & Technical Context
 
-- **Design assets**: None
+- **Design assets**: `../feature-001-design-reference.md`
 - **Technical notes / constraints**: Use the existing resident portal form framework.
 - **Architecture notes**: Maintenance requests remain in the resident-ops service; do not introduce a new service.
 
@@ -168,7 +168,7 @@
 
 | # | Question | Suggested Owner | Target Date |
 | :--- | :--- | :--- | :--- |
-| 1 | Confirm whether residents may upload photos in a follow-up story or if uploads are intentionally excluded from this release. | Product owner | 2026-04-05 |
+| 1 | Confirm whether the confirmation state should include a direct call-to-action for photo upload once story-002 ships. | Product owner | 2026-04-20 |
 
 ## 11) Acceptance Criteria (Gherkin)
 
@@ -236,6 +236,15 @@ Feature: Submit maintenance request
 
 ## 13) Implementation Constraints
 
+### Linked Feature Context
+- **Feature ID:** `feature-001`
+- **Feature Overview File:** `../feature-001-overview.md`
+- **Feature Design Reference File:** `../feature-001-design-reference.md`
+- **Feature Feedback Log:** `../feature-001-resources/feedback-notes.md`
+- **Feature Change Log:** `../feature-001-resources/change-requests.md`
+- **Feature Diagrams Log:** `../feature-001-resources/diagrams.md`
+- **Related Stories:** `../story-002/story-002-full-details.md`
+
 ### Stack & File Constraints
 - **Tech stack constraints:** Must use the existing resident portal form framework and resident-ops service.
 - **Files / services in scope:** Not specified
@@ -246,9 +255,9 @@ Feature: Submit maintenance request
 - Notification failure must not roll back successful request creation.
 
 ### Linked Design Prompt
-- **Design Prompt ID:** None
-- **Design Prompt File:** None
+- **Design Prompt ID:** DP-001
+- **Design Prompt File:** `./story-001-design-prompt.md`
 
 ### Linked Spec-Kit Prompts
-- **Specify File:** None
-- **Plan File:** None
+- **Specify File:** `./story-001-spec-specify-prompt.md`
+- **Plan File:** `./story-001-spec-plan.md`

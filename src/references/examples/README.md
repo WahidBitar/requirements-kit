@@ -1,24 +1,25 @@
 # Example Pack
 
-Use these files to calibrate the skill before relying on it in production work.
+Use these example feature packages to calibrate the skill before relying on it in production work.
 
 ## Included examples
 
-- `good-story.md` — a reasonably strong story that should pass blocker checks in `scripts/validate_story.py`
-- `bad-story.md` — an intentionally weak story that should trigger blocker and warning findings
-- `review-of-bad-story.md` — a sample critique using `references/review-report-template.md`
+- `feature-001/` — a good feature tree with shared feature artifacts plus two story folders
+- `feature-002/` — an intentionally broken feature tree that should fail `scripts/validate_feature_artifacts.py`
 
 ## Suggested usage
 
-1. Read `good-story.md` to see the minimum quality bar the kit is aiming for.
-2. Read `bad-story.md` to see the failure patterns the kit is expected to catch.
-3. Run the validator against both stories:
+1. Read `feature-001/feature-001-overview.md` to see the feature-level structure the kit is aiming for.
+2. Read `feature-001/story-001/story-001-full-details.md` to see the expected story quality bar.
+3. Run the validators:
 
 ```bash
-python scripts/validate_story.py references/examples/good-story.md
-python scripts/validate_story.py references/examples/bad-story.md
+python scripts/validate_story.py references/examples/feature-001/story-001/story-001-full-details.md
+python scripts/validate_story.py references/examples/feature-001/story-002/story-002-full-details.md
+python scripts/validate_feature_artifacts.py references/examples/feature-001
+python scripts/validate_feature_artifacts.py references/examples/feature-002
 ```
 
-4. Compare the findings against `review-of-bad-story.md`.
+4. Inspect `feature-001/feature-001-resources/change-requests.md` to see how review/change requests are stored at feature level.
 
 These examples are illustrative, not normative product requirements.

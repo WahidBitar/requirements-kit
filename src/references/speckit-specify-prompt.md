@@ -1,14 +1,14 @@
 # Spec-Kit — Specify Prompt (Behavioral Specification)
 
-Requires a completed User Story (from `references/user-story-template.md`) as input. This prompt extracts WHAT the system does and WHY — behavioral requirements only, no technology choices.
+Requires a completed `story-[N]-full-details.md` (from `references/user-story-template.md`) as input. This prompt extracts WHAT the system does and WHY — behavioral requirements only, no technology choices.
 
 ---
 
 ## Purpose
 
-Generate a `spec.md` file for the Spec-Kit `/speckit.specify` workflow. The output captures the behavioral specification of a User Story in a format ready for Spec-Kit consumption.
+Generate a `story-[N]-spec-specify-prompt.md` file for the Spec-Kit `/speckit.specify` workflow. The output captures the behavioral specification of a story in a prompt-oriented format ready for Spec-Kit consumption.
 
-**File output path:** When file output is active, write this as `Story [N] - Specify.md` in the same feature folder as the source User Story (see SKILL.md **File output rules**). Prepend YAML front-matter with `source_story` pointing to the User Story file via relative path.
+**File output path:** When file output is active, write this as `story-[N]-spec-specify-prompt.md`, for example `story-001-spec-specify-prompt.md`, in the same story folder as the source `story-[N]-full-details.md` (see SKILL.md **File output rules**). Prepend YAML front-matter with `source_story` pointing to the story full-details file via relative path. Preserve feature-relative linking from the story's Linked Feature Context block.
 
 **Spec-Kit repository path convention (if also using Spec-Kit CLI):** `specs/{feature-slug}/`
 *(Replace `{feature-slug}` with a lowercase kebab-case name matching the Story ID or feature title — e.g., `specs/check-out-end-workday/`)*
@@ -17,9 +17,9 @@ Generate a `spec.md` file for the Spec-Kit `/speckit.specify` workflow. The outp
 
 ## Source Sections
 
-Extract content from these sections of the completed User Story:
+Extract content from these sections of the completed story full-details file:
 
-| Story Section | Maps to spec.md Section | What to Extract |
+| Story Section | Maps to specify prompt section | What to Extract |
 |:---|:---|:---|
 | **2 — Narrative** | Overview | One-sentence problem statement |
 | **3 — Context & Scope** | Functional Requirements, Success Criteria, Edge Cases | In-scope behaviors, success metrics, out-of-scope boundary conditions |
@@ -30,13 +30,13 @@ Extract content from these sections of the completed User Story:
 
 ## Instructions
 
-Reformat the extracted content as a Spec-Kit `spec.md`. Produce:
+Reformat the extracted content as a Spec-Kit specify prompt. Produce:
 - **User Scenarios:** P1 = happy path (from Section 5 main flow), P2 = alternate paths (from Section 5 ALT-xx entries), P3 = error and edge cases (from Section 5 ERR-xx entries, including prohibition/access-control scenarios)
 - **Functional Requirements (FR-001…):** One FR per in-scope behavior from Section 3; cross-reference applicable business rules from Section 6
 - **Success Criteria (SC-001…):** From Section 3 success metrics — must be measurable with a concrete unit
 - **Edge Cases:** From Section 5 ERR-xx boundary conditions and Section 3 out-of-scope entries that describe adjacent behavior
 
-Language must be behavioral and technology-agnostic. Strip all data schema, NFR, and architecture content — those go in `references/speckit-plan-prompt.md`. Every item must describe observable system behavior.
+Language must be behavioral and technology-agnostic. Strip all data schema, NFR, and architecture content — those go in `references/speckit-plan-prompt.md`. Every item must describe observable system behavior. Keep any relevant feature-relative source links intact in the prompt front-matter.
 
 If any source section in the story is marked `⚠️ TBD`, carry that flag into the corresponding output block.
 
@@ -46,7 +46,8 @@ If any source section in the story is marked `⚠️ TBD`, carry that flag into 
 
 ```markdown
 ---
-source_story: "./{User Story filename}.md"
+source_story: "./story-001-full-details.md"
+source_feature_overview: "../feature-001-overview.md"
 ---
 
 # {Story Title} — Behavioral Specification

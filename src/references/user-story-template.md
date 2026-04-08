@@ -1,7 +1,9 @@
-# User Story Specification
+# Story Full Details Specification
+
+This template is the canonical body for `story-[N]-full-details.md`.
 
 Before filling this template:
-1. Verify the story has been decomposed (see Story Decomposition Signals in SKILL.md). If the input describes multiple stories, produce a Story Map outline first and confirm the split before filling this template.
+1. Verify the story has already been placed in the feature overview story map (see Story Decomposition Signals in SKILL.md). If the input describes multiple stories, update the feature overview first and confirm the split before filling this template.
 2. Fill every section in order. Do not skip sections.
 3. If a section is genuinely not applicable, write the designated N/A phrase — **never leave a field blank**.
 4. For every unknown or unconfirmed item, use: `⚠️ TBD — [specific question about what's missing]` inline, and add a corresponding row in Section 10 (Open Questions).
@@ -15,7 +17,7 @@ Before filling this template:
 | Field | Value |
 | :--- | :--- |
 | **Story ID / Title** | `[ID]` — `[Action-oriented title: verb + object, e.g., "Submit Expense Report"]` *(required)* |
-| **Epic / Module** | *(required — name of the parent epic or system module)* |
+| **Module** | *(required — name of the system module, functional area, or product area)* |
 | **Priority** | *(required — pick one: 1-Critical / 2-High / 3-Medium / 4-Low)* |
 | **Story Points** | *(optional — write "TBD" if unknown)* |
 | **Target Release** | *(optional — e.g., v2.4 / Q3 2025; write "TBD" if unknown)* |
@@ -320,6 +322,18 @@ Evaluate each item below against the content actually written in this story. Che
 
 This section is mandatory. It captures the technical boundaries any implementer — human or AI — must respect. Extract content from Sections 7, 8, and 9 — do not repeat information from those sections verbatim; distill only the constraints an implementer must not violate. Never invent technical constraints not present in the story.
 
+### Linked Feature Context
+
+This subsection is mandatory. It mirrors the canonical relationship data from `feature-[N]-overview.md`. If any value here disagrees with the feature overview, the feature overview wins and this story file must be resynced.
+
+- **Feature ID:** *(e.g., `feature-001` — required)*
+- **Feature Overview File:** *(relative path from the story folder, e.g., `../feature-001-overview.md`)*
+- **Feature Design Reference File:** *(relative path from the story folder, e.g., `../feature-001-design-reference.md`)*
+- **Feature Feedback Log:** *(relative path from the story folder, e.g., `../feature-001-resources/feedback-notes.md`)*
+- **Feature Change Log:** *(relative path from the story folder, e.g., `../feature-001-resources/change-requests.md`)*
+- **Feature Diagrams Log:** *(relative path from the story folder, e.g., `../feature-001-resources/diagrams.md`)*
+- **Related Stories:** *(relative paths to related story full-details files, comma-separated if more than one, e.g., `../story-002/story-002-full-details.md`; write `None` if none)*
+
 ### Stack & File Constraints
 - **Tech stack constraints:** *(e.g., "Must use existing AuthService — do not create a new auth module"; write "None defined" if not applicable)*
 - **Files / services in scope:** *(e.g., "Only modify: src/payments/, src/models/Payment.ts"; write "Not specified" if unknown)*
@@ -331,8 +345,8 @@ This section is mandatory. It captures the technical boundaries any implementer 
 
 ### Linked Design Prompt
 - **Design Prompt ID:** *(e.g., DP-003)*
-- **Design Prompt File:** *(relative path to the design prompt file, e.g., `./Story 1 - Design Prompt.md`; write "None" if not generated)*
+- **Design Prompt File:** *(relative path to the design prompt file, e.g., `./story-001-design-prompt.md`; write "None" if not generated)*
 
 ### Linked Spec-Kit Prompts
-- **Specify File:** *(relative path to the specify file, e.g., `./Story 1 - Specify.md`; write "None" if not yet generated)*
-- **Plan File:** *(relative path to the plan file, e.g., `./Story 1 - Plan.md`; write "None" if not yet generated)*
+- **Specify File:** *(relative path to the specify prompt file, e.g., `./story-001-spec-specify-prompt.md`; write "None" if not yet generated)*
+- **Plan File:** *(relative path to the plan prompt file, e.g., `./story-001-spec-plan.md`; write "None" if not yet generated)*

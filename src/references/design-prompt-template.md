@@ -1,18 +1,19 @@
 # UI/UX Design Prompt Template
 
-This template structures the information needed to generate a high-quality AI design prompt for any AI-powered design tool (e.g., Figma Make, Figma First Draft, Google Stitch, or any future tool). It is **not** a 1:1 mirror of a User Story — one design prompt may cover multiple stories (e.g., a dashboard design covering 5 stories), or one story may require multiple design prompts (e.g., mobile and desktop variants).
+This template structures the information needed to generate a high-quality AI design prompt for a single `story-[N]` while reusing shared design context from `feature-[N]-design-reference.md`. Cross-story screens, patterns, and global design rules belong in the feature design reference; the story-level design prompt should consume them rather than redefining them.
 
 **Who fills this:**
-- **BA/PO** drafts Sections 1–8 and 11 by extracting from completed User Stories and discovery artifacts.
+- **BA/PO** drafts Sections 1–8 and 11 by extracting from the completed `story-[N]-full-details.md`, the feature overview, and the shared feature design reference.
 - **Designer** reviews the BA draft, refines Sections 5–7 and 9–10 with visual expertise, and produces the final assembled prompt in Section 12.
 
 **Before filling this template:**
-1. Identify which User Stories this design prompt covers. List them in Section 1.
+1. Identify the target feature, the primary story, and any related story files that materially affect the design prompt.
 2. Fill every section in order. If a section is not applicable, write the designated N/A phrase.
 3. For unknown items, use: `⚠️ TBD — [specific question]` and note in Section 11.
 4. Never invent visual specifications, brand guidelines, or interaction patterns not provided by the user or existing design system documentation.
-5. After completing Sections 1–11, assemble the tiered prompts in Section 12 (Screen → Component → Micro-interaction) by combining the filled sections into copy-paste-ready blocks.
-6. Review assembled prompts against Section 14 (Common Failure Modes) before sending to any AI tool.
+5. Reuse shared decisions from `feature-[N]-design-reference.md` instead of duplicating them unless the target AI tool needs the detail inline.
+6. After completing Sections 1–11, assemble the tiered prompts in Section 12 (Screen → Component → Micro-interaction) by combining the filled sections into copy-paste-ready blocks.
+7. Review assembled prompts against Section 14 (Common Failure Modes) before sending to any AI tool.
 
 ---
 
@@ -21,20 +22,24 @@ This template structures the information needed to generate a high-quality AI de
 | Field | Value |
 | :--- | :--- |
 | **Prompt ID** | `DP-[NNN]` *(required — sequential within the project)* |
+| **Feature ID / Path** | `feature-[NNN]` *(required — e.g., `feature-001`)* |
+| **Primary Story File** | *(required — e.g., `./story-001-full-details.md`)* |
+| **Related Story Files** | *(optional — e.g., `../story-002/story-002-full-details.md`; write `None` if none)* |
+| **Linked Feature Overview** | *(required — e.g., `../feature-001-overview.md`)* |
+| **Linked Feature Design Reference** | *(required — e.g., `../feature-001-design-reference.md`)* |
 | **Design Title** | *(required — descriptive name, e.g., "Expense Report Submission Flow")* |
 | **Target Tool** | *(required — pick one or more: Figma Make / Figma First Draft / Google Stitch / Tool-agnostic / Other: [specify] — see Appendix A for tool-specific constraints)* |
-| **Linked User Stories** | *(required — list all Story IDs and file paths this prompt covers, e.g., `US-001 (./User Story 1 - Submit Expense Report.md)`; see mapping table below)* |
 | **Design Scope** | *(required — pick one: Single Screen / Multi-Screen Flow / Component / Full Feature)* |
-| **Output File** | *(auto-filled when file output is active — relative path within the active feature folder, e.g., `./Story 1 - Design Prompt.md`; if one prompt covers multiple stories, use a shared file such as `./Design Prompt - Expense Submission Flow.md`)* |
+| **Output File** | *(auto-filled when file output is active — story-local path such as `./story-001-design-prompt.md`)* |
 | **Status** | *(pick one: Draft / Ready for Designer Review / Designer Approved / Prompt Sent)* |
 
-### Story–Prompt Mapping
+### Story–Prompt Context Map
 
-One design prompt often covers multiple stories, and one story may need multiple design prompts (e.g., different device targets or different user roles). Use this table to make the relationship explicit. Pull the story title and relevant sections from the completed User Story Template(s).
+Each design prompt file is story-local, but it may reference related stories when the UX spans shared screens, upstream/downstream flow steps, or shared states. Use this table to make the relationship explicit. Pull story details from the completed story full-details files and shared context from the feature design reference.
 
-| Story ID | Story Title | Sections Used from Story | Notes |
+| Story ID | Role | Sections Used from Story | Shared Design Context Used | Notes |
 | :--- | :--- | :--- | :--- |
-| *(e.g., US-001)* | *(e.g., Submit Expense Report)* | *(e.g., §3 Context, §5 Flow, §7 Data)* | *(e.g., Happy path screens only)* |
+| `story-001` | *(Primary / Related)* | *(e.g., §3 Context, §5 Flow, §7 Data)* | *(e.g., shared form shell, shared success state)* | *(optional)* |
 
 ---
 
@@ -76,7 +81,7 @@ If the user describes a screen but doesn't use a pattern label, infer the best m
 
 ## 3) Context — Who and Why
 
-This is the "C" in TC-EBC. Extract from the linked User Story narratives (Section 2) and context (Section 3). Include the persona, the problem, and the success metric. This prevents the AI from generating generic designs disconnected from user needs.
+This is the "C" in TC-EBC. Extract from the primary story narrative/context plus any relevant shared context from the feature overview and feature design reference. Include the persona, the problem, and the success metric. This prevents the AI from generating generic designs disconnected from user needs.
 
 **Primary user persona:** *(required — from Story Section 2 "As a"; include key characteristics that affect the design, e.g., "Field sales reps who primarily use mobile devices and submit reports while traveling")*
 
@@ -92,7 +97,7 @@ This is the "C" in TC-EBC. Extract from the linked User Story narratives (Sectio
 
 ## 4) Screens & Navigation
 
-Extract from the linked Story Section 5 (Flow & Behavior). Map each flow step to a screen or screen state. This gives the AI a structural skeleton before it starts designing individual screens.
+Extract from the primary story's Section 5 (Flow & Behavior) plus any shared cross-story flow context from the feature design reference. Map each flow step to a screen or screen state. This gives the AI a structural skeleton before it starts designing individual screens.
 
 ### Screen List *(required — one row per screen or distinct screen state)*
 
@@ -115,7 +120,7 @@ Identify distinct visual states for key screens — e.g., empty state, loading, 
 
 ## 5) UI Elements & Components
 
-This is the "E" in TC-EBC. Be explicit about what UI elements appear on each screen. Pull input fields from Story Section 7 (Data Contract — Inputs table). Pull action elements from Story Section 5 (Flow steps). The more specific you are here, the less the AI will guess or hallucinate components.
+This is the "E" in TC-EBC. Be explicit about what UI elements appear on each screen. Pull input fields from the story full-details Section 7 (Data Contract — Inputs table). Pull action elements from Section 5 (Flow steps). Reuse any shared component decisions already captured in the feature design reference. The more specific you are here, the less the AI will guess or hallucinate components.
 
 ### Per-Screen Element List
 
@@ -301,7 +306,8 @@ Every `⚠️ TBD` item placed anywhere in this template must appear here. Do no
 6. Check the target tool's **prompt length limits** in Appendix A. Tools with strict character limits require aggressive summarization — prioritize Task + Elements + primary Constraint.
 7. Tools with generous prompt limits can use full detail — see Appendix A for per-tool guidance.
 8. For **tool-agnostic** prompts, produce both a short version (≤500 chars) and a full version for each tier to maximize compatibility.
-9. Append attachment/context instructions at the end of the Screen prompt if Section 10 has entries.
+9. Reuse the linked feature design reference as the shared source of truth for cross-story screens, components, and visual rules. Inline only the subset needed for the story prompt to work.
+10. Append attachment/context instructions at the end of the Screen prompt if Section 10 has entries.
 
 ---
 

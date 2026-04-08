@@ -5,7 +5,7 @@ Use these example feature packages to calibrate the skill before relying on it i
 ## Included examples
 
 - `feature-001/` — a good feature tree with shared feature artifacts plus two story folders
-- `feature-002/` — an intentionally broken feature tree that should fail `scripts/validate_feature_artifacts.py`
+- `feature-002/` — an intentionally broken feature tree that should fail `validate_feature_artifacts.py`
 
 ## Suggested usage
 
@@ -14,10 +14,10 @@ Use these example feature packages to calibrate the skill before relying on it i
 3. Run the validators:
 
 ```bash
-python scripts/validate_story.py references/examples/feature-001/story-001/story-001-full-details.md
-python scripts/validate_story.py references/examples/feature-001/story-002/story-002-full-details.md
-python scripts/validate_feature_artifacts.py references/examples/feature-001
-python scripts/validate_feature_artifacts.py references/examples/feature-002
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py" skills/requirements-kit/references/examples/feature-001/story-001/story-001-full-details.md
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py" skills/requirements-kit/references/examples/feature-001/story-002/story-002-full-details.md
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_feature_artifacts.py" skills/requirements-kit/references/examples/feature-001
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_feature_artifacts.py" skills/requirements-kit/references/examples/feature-002
 ```
 
 4. Inspect `feature-001/feature-001-resources/change-requests.md` to see how review/change requests are stored at feature level.

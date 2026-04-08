@@ -1,6 +1,18 @@
 ---
 name: requirements-kit
-description: "BA/PO assistant for repo-native requirements discovery and maintenance. Use when the user needs to create or update `requirements/` feature packages, build or revise a feature overview, split a feature into stories, write or review story full-details, define acceptance criteria, generate story design prompts, maintain shared design references or feedback/change logs, or extract spec-kit prompts from completed stories. Also use when raw notes, briefs, or meeting notes need to be turned into structured requirements. Supports Arabic and English."
+description: >-
+  This skill should be used when the user needs to create or update
+  requirements/ feature packages, build or revise a feature overview,
+  split a feature into stories, write or review story full-details,
+  define acceptance criteria, generate story design prompts, maintain
+  shared design references or feedback/change logs, or extract spec-kit
+  prompts from completed stories. Also use when raw notes, briefs, or
+  meeting notes need to be turned into structured requirements. Triggers
+  on: "discover a feature", "run a discovery session", "draft a story",
+  "review my story", "critique this requirement", "generate a design
+  prompt", "extract spec-kit", "create feature overview", "split into
+  stories", "write acceptance criteria". Supports Arabic and English.
+version: 1.0.0
 ---
 
 # Requirements Kit
@@ -17,7 +29,7 @@ Match the user's language for discussion. Write feature and story artifacts in E
 - Update feature-level artifacts before story-level artifacts when both are affected.
 - Keep responses structured: brief summary first, then detailed content.
 - Be direct in critique. Name blockers plainly and say how to fix them.
-- Present outputs inline by default in conversational contexts. When the user asks for files, or when working in a file-based environment (Claude Code, Cowork), follow the **Feature package model** and **File output rules** below.
+- Follow the **Feature package model** and **File output rules** below. Present a brief inline summary when writing files.
 - Load only the reference files needed for the active task.
 
 ## Pick the working mode
@@ -36,7 +48,7 @@ Choose one mode before proceeding.
 4. **Spec-kit extraction**
    Use when the user wants `specify` and/or `plan` style prompts derived from a completed `story-[N]-full-details.md`.
 
-If the mode is ambiguous, ask the user to choose from the four modes above.
+If the mode is ambiguous, use the `AskUserQuestion` tool to ask the user to choose, presenting the four modes as options with brief descriptions.
 
 ## Shared workflow
 
@@ -51,7 +63,7 @@ If the mode is ambiguous, ask the user to choose from the four modes above.
 
 ## Feature package model
 
-When file output is active, treat `requirements/` as the repo-root source of truth.
+Treat `requirements/` as the repo-root source of truth for all feature artifacts.
 
 ```text
 requirements/
@@ -70,8 +82,6 @@ requirements/
 ```
 
 ## File output rules
-
-Apply these rules only when the user asks for files, or when working in a file-based environment.
 
 - Use `requirements/` as the fixed repo-root folder by default.
 - Use lowercase, zero-padded feature folders: `feature-001`, `feature-002`, ...
@@ -125,7 +135,7 @@ Run internally before presenting each feature package, story, or review:
 4. Verify: ALT-xx count in Section 5 = ALT scenario count in Section 11; flag any mismatch.
 5. Verify: ERR-xx count in Section 5 = ERR scenario count in Section 11; flag any mismatch.
 6. Confirm each Gherkin `Then` step states a specific, observable outcome.
-7. When files exist, run `scripts/validate_story.py` for story quality and `scripts/validate_feature_artifacts.py` for feature-package integrity.
+7. When files exist, run `python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py"` for story quality and `python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_feature_artifacts.py"` for feature-package integrity.
 
 ## Feature quality standard
 
@@ -139,7 +149,7 @@ Before calling a feature package ready:
 
 ## Story quality standard
 
-Use `references/user-story-template.md` as the canonical structure for generated `story-[N]-full-details.md` files. The template's Section 12 contains the authoritative DoR/DoD checklists — that version takes precedence if wording differs anywhere.
+Use the reference file `references/user-story-template.md` as the canonical structure for generated `story-[N]-full-details.md` files. The template's Section 12 contains the authoritative DoR/DoD checklists — that version takes precedence if wording differs anywhere.
 
 Before calling any story ready:
 
@@ -155,7 +165,7 @@ Before calling any story ready:
 
 When producing story full-details artifacts in any mode:
 
-- Read `references/user-story-template.md` and follow the section order exactly. One template per story.
+- Read the reference file `references/user-story-template.md` and follow the section order exactly. One template per story.
 - One thin vertical slice per story — demonstrable end-to-end.
 - Acceptance criteria in Gherkin (Given / When / Then): happy path + at least one alternate + one error.
 - Business rules with IDs (BR-01…), sources, and valid/invalid examples.
@@ -165,7 +175,9 @@ When producing story full-details artifacts in any mode:
 
 ## Mode 1 — Interactive discovery
 
-Load `references/mode-1-interactive-discovery.md` and `references/feature-overview-template.md`. Load `references/feature-design-reference-template.md` when the feature has shared UX or UI concerns.
+Read the reference file `references/mode-1-interactive-discovery.md` and `references/feature-overview-template.md`. Read `references/feature-design-reference-template.md` when the feature has shared UX or UI concerns.
+
+**Interactivity:** Use the `AskUserQuestion` tool for discovery questions and phase confirmations. Present one focused question at a time. After each phase summary, use `AskUserQuestion` with options like "Confirmed — move to next phase", "I have corrections", and "I want to add more" to get explicit confirmation before proceeding.
 
 Workflow:
 
@@ -181,7 +193,7 @@ Workflow:
 
 ## Mode 2 — Story drafting / review
 
-Load `references/feature-overview-template.md` and `references/user-story-template.md`. Load `references/review-report-template.md` and `references/feature-resource-logs.md` when the task is critique / review.
+Read the reference file `references/feature-overview-template.md` and `references/user-story-template.md`. Read `references/review-report-template.md` and `references/feature-resource-logs.md` when the task is critique / review.
 
 Workflow:
 
@@ -191,7 +203,7 @@ Workflow:
 4. If the user needs drafting or rewriting, update the feature overview as needed, then fill the canonical story full-details template and mark every unknown as `⚠️ TBD — ...` inline.
 5. If the user needs critique or readiness assessment, review through three lenses: completeness, testability, and internal consistency.
 6. Check the story against the DoR checklist from the template.
-7. If the story is available as markdown, run `python scripts/validate_story.py <story-full-details.md>` and incorporate the findings.
+7. If the story is available as markdown, run `python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py" <story-full-details.md>` and incorporate the findings.
 8. For critique tasks, produce the review in the structure from `references/review-report-template.md`. When file output is active, append the review entry to `feature-[N]-resources/change-requests.md` by default.
 9. For drafting tasks, add a **Gap Summary** grouped by section. For each gap, include the question, suggested owner, and delivery risk. State whether the item is DoR-ready; if not, list the exact blockers.
 10. Offer the next highest-value follow-up: targeted discovery, rewrite, split, design prompt, spec-kit extraction, or resource-log update.
@@ -204,7 +216,7 @@ Use the validator output as evidence for parity and placeholder issues. Still in
 
 ## Mode 3 — Design prompt generation
 
-Load `references/feature-design-reference-template.md` and `references/design-prompt-template.md`.
+Read the reference file `references/feature-design-reference-template.md` and `references/design-prompt-template.md`.
 
 Workflow:
 
@@ -218,7 +230,7 @@ Workflow:
 
 ## Mode 4 — Spec-kit extraction
 
-Load `references/user-story-template.md`, `references/speckit-specify-prompt.md`, and/or `references/speckit-plan-prompt.md`.
+Read the reference file `references/user-story-template.md`, `references/speckit-specify-prompt.md`, and/or `references/speckit-plan-prompt.md`.
 
 Workflow:
 
@@ -230,7 +242,9 @@ Workflow:
 
 ## Reusable references
 
-| Reference File | Load When |
+All reference files are relative to this skill's directory. Use the Read tool to load them.
+
+| Reference File | Read When |
 | :--- | :--- |
 | `references/feature-overview-template.md` | Any mode needs to create or update the canonical feature overview |
 | `references/feature-design-reference-template.md` | The feature has shared UX/UI context or Mode 3 is active |
@@ -247,7 +261,7 @@ Workflow:
 
 Use the validator scripts when files are available on disk.
 
-`scripts/validate_story.py` checks story quality for `story-[N]-full-details.md`:
+`validate_story.py` checks story quality for `story-[N]-full-details.md`:
 
 - section presence (1–13)
 - ALT/ERR parity between flow definitions and Gherkin scenarios
@@ -259,11 +273,11 @@ Use the validator scripts when files are available on disk.
 - security/privacy and observability subsection content
 
 ```bash
-python scripts/validate_story.py requirements/feature-001/story-001/story-001-full-details.md
-python scripts/validate_story.py requirements/feature-001/story-001/story-001-full-details.md --json
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py" requirements/feature-001/story-001/story-001-full-details.md
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py" requirements/feature-001/story-001/story-001-full-details.md --json
 ```
 
-`scripts/validate_feature_artifacts.py` checks feature-package integrity:
+`validate_feature_artifacts.py` checks feature-package integrity:
 
 - required feature files exist
 - required feature resource logs exist
@@ -273,8 +287,8 @@ python scripts/validate_story.py requirements/feature-001/story-001/story-001-fu
 - referenced relative paths are valid
 
 ```bash
-python scripts/validate_feature_artifacts.py requirements/feature-001
-python scripts/validate_feature_artifacts.py requirements/feature-001 --json
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_feature_artifacts.py" requirements/feature-001
+python "${CLAUDE_PLUGIN_ROOT}/scripts/validate_feature_artifacts.py" requirements/feature-001 --json
 ```
 
 Exit codes: 0 = passed, 1 = warnings only, 2 = blocker-level issues.

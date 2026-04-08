@@ -1,20 +1,68 @@
 # requirements-kit
 
-`requirements-kit` is a reusable ChatGPT/Codex/Claude skill package for turning rough product inputs into structured, repo-native requirements artifacts.
+A Claude Code plugin that helps product teams discover, sharpen, and package requirements as repo-native feature artifacts.
 
-It is designed for BA/PO-style work: feature discovery, feature overview maintenance, story drafting and critique, acceptance criteria writing, story decomposition, shared design-reference management, story design-prompt generation, and spec-kit prompt extraction.
+Designed for BA/PO-style work: feature discovery, feature overview maintenance, story drafting and critique, acceptance criteria writing, story decomposition, shared design-reference management, story design-prompt generation, and spec-kit prompt extraction.
 
-## What the project contains
+## Installation
 
-This repository packages the skill under [`src/`](./src):
+Install from a local path or a GitHub marketplace:
 
-- `SKILL.md` defines the skill behavior, operating modes, file conventions, and quality rules.
-- `agents/openai.yaml` provides UI metadata for platforms that surface installed skills.
-- `references/` contains templates, workflow guides, and example feature packages.
-- `scripts/` contains validators for story quality and feature-package integrity.
-- `assets/` contains supporting visual assets for the skill package.
+```bash
+# From local clone
+claude plugin install /path/to/requirements-kit
 
-The intended output model is a repo-native requirements tree under `requirements/`, organized by feature and story.
+# Or add as a marketplace source and install
+claude plugin marketplace add <marketplace-url>
+claude plugin install requirements-kit
+```
+
+## What the plugin provides
+
+### Skill: requirements-kit
+
+Auto-triggers when you ask about creating requirements, feature packages, story drafting, discovery sessions, or any structured requirements work. Supports four operating modes:
+
+1. **Interactive discovery** (`/discover`) — guided 7-phase BA session
+2. **Story drafting / review** (`/draft-story`, `/review-story`) — write, critique, or assess story readiness
+3. **Design prompt generation** (`/design-prompt`) — create AI design prompts from stories + shared design context
+4. **Spec-kit extraction** (`/spec-kit`) — derive specify and plan prompts from completed stories
+
+### Commands
+
+| Command | Purpose |
+|:---|:---|
+| `/discover [brief]` | Start a guided 7-phase feature discovery session |
+| `/draft-story [notes-or-path]` | Draft a story from notes, brief, or raw requirements |
+| `/review-story <path>` | Critique and assess readiness of a story file |
+| `/design-prompt <path>` | Generate an AI design prompt from a completed story |
+| `/spec-kit <path>` | Extract specify and plan prompts from a completed story |
+| `/validate-story <path>` | Run structural validation on a story file |
+| `/validate-feature <path>` | Run structural validation on a feature package |
+
+### Hooks
+
+A PostToolUse hook reminds you to run validators after writing story or feature files to `requirements/`.
+
+### Validators
+
+Two Python scripts enforce structural quality:
+
+- `validate_story.py` — checks section presence (1-13), ALT/ERR parity, TBD hygiene, vague language, NFR coverage
+- `validate_feature_artifacts.py` — checks required files, story registry consistency, context block mirroring, link resolution
+
+**Requires:** Python 3.9+
+
+```bash
+python scripts/validate_story.py requirements/feature-001/story-001/story-001-full-details.md
+python scripts/validate_feature_artifacts.py requirements/feature-001
+```
+
+Exit codes: `0` passed, `1` warnings only, `2` blocker-level issues.
+
+## Output model
+
+The plugin produces a repo-native requirements tree under `requirements/`:
 
 ```text
 requirements/
@@ -32,80 +80,36 @@ requirements/
         └── story-001-spec-plan.md
 ```
 
-## What the skill is for
-
-Use this kit when you want an AI assistant to help with requirements work such as:
-
-- running structured feature discovery
-- creating or updating a feature overview
-- splitting a feature into deliverable stories
-- drafting or reviewing full story details
-- writing measurable acceptance criteria
-- maintaining feature-level design references and feedback logs
-- generating story-level AI design prompts
-- extracting `specify` and `plan` prompts from completed stories
-
-The skill is intentionally strict about unknowns. Instead of inventing missing rules, it flags them as `⚠️ TBD` and pushes for concrete, testable requirements.
-
-## Working modes
-
-The skill supports four main modes:
-
-1. `Interactive discovery` for guided feature discovery sessions.
-2. `Story drafting / review` for writing, rewriting, critiquing, or assessing story readiness.
-3. `Design prompt generation` for creating story-level prompts from requirements plus shared design context.
-4. `Spec-kit extraction` for deriving `specify` and `plan` prompts from completed story details.
-
 ## Example pack
 
-The example content under [`src/references/examples/`](./src/references/examples/) is included to calibrate quality and validator behavior:
+Example content under `skills/requirements-kit/references/examples/` calibrates quality and validator behavior:
 
-- `feature-001/` is a good reference package with shared feature artifacts and multiple stories.
-- `feature-002/` is intentionally broken so validator failures are easy to inspect.
-
-These examples are meant to show structure, linking, and quality expectations. They are not product requirements to copy blindly.
-
-## Validation
-
-Two validator scripts are included:
-
-- [`src/scripts/validate_story.py`](./src/scripts/validate_story.py) checks story completeness and quality signals such as section coverage, ALT/ERR parity, vague language, non-goals, and NFR coverage.
-- [`src/scripts/validate_feature_artifacts.py`](./src/scripts/validate_feature_artifacts.py) checks feature-package integrity such as required files, story registry consistency, mirrored context blocks, and relative links.
-
-Example commands:
-
-```bash
-python src/scripts/validate_story.py src/references/examples/feature-001/story-001/story-001-full-details.md
-python src/scripts/validate_feature_artifacts.py src/references/examples/feature-001
-python src/scripts/validate_feature_artifacts.py src/references/examples/feature-002
-```
-
-Exit codes are:
-
-- `0` passed
-- `1` warnings only
-- `2` blocker-level issues found
-
-## Using the package
-
-If you want to add this as a skill in ChatGPT or another compatible environment, use the contents of [`src/`](./src) as the skill package root so that `SKILL.md` is at the top level of the uploaded package.
-
-For local development:
-
-1. Edit the skill files under `src/`.
-2. Use the reference examples to sanity-check structure and writing quality.
-3. Run the validators against real or example requirements packages before publishing.
+- `feature-001/` — good reference package with shared feature artifacts and two stories
+- `feature-002/` — intentionally broken so validator failures are easy to inspect
 
 ## Repository layout
 
 ```text
 .
+├── .claude-plugin/
+│   └── plugin.json
+├── commands/
+│   ├── discover.md
+│   ├── draft-story.md
+│   ├── review-story.md
+│   ├── design-prompt.md
+│   ├── spec-kit.md
+│   ├── validate-story.md
+│   └── validate-feature.md
+├── hooks/
+│   └── hooks.json
+├── scripts/
+│   ├── validate_story.py
+│   └── validate_feature_artifacts.py
+├── skills/
+│   └── requirements-kit/
+│       ├── SKILL.md
+│       └── references/
 ├── LICENSE
-├── README.md
-└── src/
-    ├── SKILL.md
-    ├── agents/
-    ├── assets/
-    ├── references/
-    └── scripts/
+└── README.md
 ```

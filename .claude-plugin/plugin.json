@@ -1,0 +1,17 @@
+{
+  "name": "requirements-kit",
+  "version": "1.0.0",
+  "description": "BA/PO assistant for repo-native requirements discovery, story drafting, design prompt generation, and spec-kit extraction",
+  "author": {
+    "name": "Wahid Bitar"
+  },
+  "license": "MIT",
+  "keywords": [
+    "requirements",
+    "user-stories",
+    "business-analysis",
+    "discovery",
+    "acceptance-criteria"
+  ],
+  "hooks": "./hooks/hooks.json"
+}

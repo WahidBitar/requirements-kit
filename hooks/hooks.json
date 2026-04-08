@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "If the file just written matches a story-*-full-details.md or feature-*-overview.md pattern inside a requirements/ directory, remind to run the appropriate validator (python \"${CLAUDE_PLUGIN_ROOT}/scripts/validate_story.py\" for story files, python \"${CLAUDE_PLUGIN_ROOT}/scripts/validate_feature_artifacts.py\" for feature directories) before calling the artifact ready. Otherwise do nothing."
+          }
+        ]
+      }
+    ]
+  }
+}

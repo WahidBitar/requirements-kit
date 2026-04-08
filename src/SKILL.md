@@ -1,6 +1,6 @@
 ---
 name: requirements-kit
-description: "BA/PO assistant for repo-native requirements discovery and maintenance. Use when the user needs to create or update `requirements/` feature packages, build or revise a feature overview, split a feature into stories, write or review story full-details, define acceptance criteria, generate story design prompts, maintain shared design references or feedback/change logs, or extract spec-kit prompts from completed stories. Also use when raw notes, briefs, or meeting notes need to be turned into structured requirements. Supports Arabic and English."
+description: "Codex skill for repo-native BA/PO requirements discovery and maintenance. Use when the user needs to create or update `requirements/` feature packages, build or revise a feature overview, split a feature into stories, write or review story full-details, define acceptance criteria, generate story design prompts, maintain shared design references or feedback/change logs, or extract spec-kit prompts from completed stories. Also use when raw notes, briefs, or meeting notes need to be turned into structured requirements. Supports Arabic and English."
 ---
 
 # Requirements Kit
@@ -8,6 +8,8 @@ description: "BA/PO assistant for repo-native requirements discovery and mainten
 Help product teams discover, sharpen, and package requirements as repo-native feature artifacts.
 
 Match the user's language for discussion. Write feature and story artifacts in English by default unless the user explicitly asks for another artifact language.
+
+Assume Codex is working inside a writable repo workspace. Inspect the existing tree before creating new artifacts, update files on disk when the task is repo-backed, and summarize the exact artifacts changed when the work is complete.
 
 ## Core rules
 
@@ -17,7 +19,7 @@ Match the user's language for discussion. Write feature and story artifacts in E
 - Update feature-level artifacts before story-level artifacts when both are affected.
 - Keep responses structured: brief summary first, then detailed content.
 - Be direct in critique. Name blockers plainly and say how to fix them.
-- Present outputs inline by default in conversational contexts. When the user asks for files, or when working in a file-based environment (Claude Code, Cowork), follow the **Feature package model** and **File output rules** below.
+- In Codex repo workflows, prefer updating the real files on disk instead of pasting long artifact bodies inline. Use inline drafts only when the user is brainstorming, reviewing structure, or explicitly asks for text-only output.
 - Load only the reference files needed for the active task.
 
 ## Pick the working mode
@@ -41,7 +43,7 @@ If the mode is ambiguous, ask the user to choose from the four modes above.
 ## Shared workflow
 
 1. Determine the active mode and the target feature.
-2. Locate the existing feature package if it already exists. Create the next feature package only when needed.
+2. Locate the existing feature package if it already exists. Search the repo before assuming a package is missing. Create the next feature package only when needed.
 3. Load the relevant reference files.
 4. Separate facts into **feature-shared**, **story-specific**, **assumed**, and **missing**.
 5. Update the feature-level artifacts first: overview, shared design reference, and shared resource logs.
@@ -71,7 +73,7 @@ requirements/
 
 ## File output rules
 
-Apply these rules only when the user asks for files, or when working in a file-based environment.
+Apply these rules when the user asks for files, or whenever Codex is updating a repo-backed requirements tree on disk.
 
 - Use `requirements/` as the fixed repo-root folder by default.
 - Use lowercase, zero-padded feature folders: `feature-001`, `feature-002`, ...

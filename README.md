@@ -1,6 +1,6 @@
 # requirements-kit
 
-`requirements-kit` is a reusable ChatGPT/Codex/Claude skill package for turning rough product inputs into structured, repo-native requirements artifacts.
+`requirements-kit` is a reusable Codex skill package for turning rough product inputs into structured, repo-native requirements artifacts.
 
 It is designed for BA/PO-style work: feature discovery, feature overview maintenance, story drafting and critique, acceptance criteria writing, story decomposition, shared design-reference management, story design-prompt generation, and spec-kit prompt extraction.
 
@@ -9,7 +9,7 @@ It is designed for BA/PO-style work: feature discovery, feature overview mainten
 This repository packages the skill under [`src/`](./src):
 
 - `SKILL.md` defines the skill behavior, operating modes, file conventions, and quality rules.
-- `agents/openai.yaml` provides UI metadata for platforms that surface installed skills.
+- `agents/openai.yaml` provides Codex-facing skill metadata.
 - `references/` contains templates, workflow guides, and example feature packages.
 - `scripts/` contains validators for story quality and feature-package integrity.
 - `assets/` contains supporting visual assets for the skill package.
@@ -34,7 +34,7 @@ requirements/
 
 ## What the skill is for
 
-Use this kit when you want an AI assistant to help with requirements work such as:
+Use this kit when you want Codex to help with requirements work such as:
 
 - running structured feature discovery
 - creating or updating a feature overview
@@ -88,7 +88,18 @@ Exit codes are:
 
 ## Using the package
 
-If you want to add this as a skill in ChatGPT or another compatible environment, use the contents of [`src/`](./src) as the skill package root so that `SKILL.md` is at the top level of the uploaded package.
+To use this as a Codex skill, install the contents of [`src/`](./src) as the skill package root so that `SKILL.md` is at the top level of the installed skill folder, for example:
+
+```text
+~/.codex/skills/requirements-kit/
+├── SKILL.md
+├── agents/
+├── assets/
+├── references/
+└── scripts/
+```
+
+The package is now oriented around Codex repo workflows: inspect the workspace first, update requirement artifacts on disk, and use the bundled validators before treating a feature package as ready.
 
 For local development:
 

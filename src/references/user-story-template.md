@@ -3,7 +3,7 @@
 This template is the canonical body for `story-[N]-full-details.md`.
 
 Before filling this template:
-1. Verify the story has already been placed in the feature overview story map (see Story Decomposition Signals in SKILL.md). If the input describes multiple stories, update the feature overview first and confirm the split before filling this template.
+1. Verify the story belongs to the correct feature package and has already been placed in that feature overview story map (see Feature Decomposition Signals and Story Decomposition Signals in SKILL.md). If the input spans multiple features, confirm the feature split first. If the selected feature still describes multiple stories, update the feature overview before filling this template.
 2. Fill every section in order. Do not skip sections.
 3. If a section is genuinely not applicable, write the designated N/A phrase — **never leave a field blank**.
 4. For every unknown or unconfirmed item, use: `⚠️ TBD — [specific question about what's missing]` inline, and add a corresponding row in Section 10 (Open Questions).

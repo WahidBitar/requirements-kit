@@ -7,11 +7,12 @@ This is the canonical source-of-truth document for a feature package.
 Before filling this template:
 
 1. Use one overview per feature package.
-2. Keep story rows in backlog order.
-3. Treat this file as canonical for story order, shared resources, shared design references, and cross-story relationships.
-4. If any story file disagrees with this overview, update the story file to match this overview.
-5. Use basic inline Markdown links for human-facing references, for example `[Story 001 Full Details](./story-001/story-001-full-details.md)`. Do not use reference-style links.
-6. Never invent missing rules, dependencies, or scope. Use `⚠️ TBD — ...` for anything unconfirmed.
+2. Make sure the package represents one coherent outcome area. If the brief contains multiple distinct outcomes, workflows, or delivery slices, split them into separate feature packages first.
+3. Keep story rows in backlog order.
+4. Treat this file as canonical for story order, shared resources, shared design references, and cross-story relationships.
+5. If any story file disagrees with this overview, update the story file to match this overview.
+6. Use basic inline Markdown links for human-facing references, for example `[Story 001 Full Details](./story-001/story-001-full-details.md)`. Do not use reference-style links.
+7. Never invent missing rules, dependencies, or scope. Use `⚠️ TBD — ...` for anything unconfirmed.
 
 ---
 

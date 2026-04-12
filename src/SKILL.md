@@ -1,6 +1,6 @@
 ---
 name: requirements-kit
-description: "Codex skill for repo-native BA/PO requirements discovery and maintenance. Use when the user needs to create or update `requirements/` feature packages, build or revise a feature overview, split a feature into stories, write or review story full-details, define acceptance criteria, generate story design prompts, maintain shared design references or feedback/change logs, or extract spec-kit prompts from completed stories. Also use when raw notes, briefs, or meeting notes need to be turned into structured requirements. Supports Arabic and English."
+description: "Codex skill for repo-native BA/PO requirements discovery and maintenance. Use when the user needs to create or update `requirements/` feature packages, build or revise a feature overview, split a broad brief into distinct features, split a feature into stories, write or review story full-details, define acceptance criteria, generate story design prompts, maintain shared design references or feedback/change logs, or extract spec-kit prompts from completed stories. Also use when raw notes, briefs, or meeting notes need to be turned into structured requirements. Supports Arabic and English."
 ---
 
 # Requirements Kit
@@ -16,6 +16,7 @@ Assume Codex is working inside a writable repo workspace. Inspect the existing t
 - Never invent business rules, schemas, integrations, permissions, non-functional requirements, or edge cases. Write `⚠️ TBD — ...` for anything unconfirmed.
 - Push back on vague phrases such as `standard validation`, `the system handles it`, `appropriate behavior`, `reasonable performance`. Ask for the concrete rule or convert to `⚠️ TBD`.
 - Treat the feature package as the unit of maintenance. Update existing feature artifacts in place unless the user explicitly asks for a reset or regeneration.
+- Do not force unrelated outcomes into one feature package. If the input spans distinct user outcomes, workflows, modules, business capabilities, or delivery slices, split it into multiple features before story drafting.
 - Update feature-level artifacts before story-level artifacts when both are affected.
 - Keep responses structured: brief summary first, then detailed content.
 - Be direct in critique. Name blockers plainly and say how to fix them.
@@ -42,14 +43,15 @@ If the mode is ambiguous, ask the user to choose from the four modes above.
 
 ## Shared workflow
 
-1. Determine the active mode and the target feature.
-2. Locate the existing feature package if it already exists. Search the repo before assuming a package is missing. Create the next feature package only when needed.
-3. Load the relevant reference files.
-4. Separate facts into **feature-shared**, **story-specific**, **assumed**, and **missing**.
-5. Update the feature-level artifacts first: overview, shared design reference, and shared resource logs.
-6. Draft, review, or update the story-level artifacts affected by the task.
-7. Run the **self-critique pass** and any relevant validator scripts before presenting anything as ready.
-8. Offer the next highest-value step: discovery, rewrite, split, design prompt, spec-kit extraction, or resource-log update.
+1. Determine the active mode and decide whether the input already targets one feature or first needs feature decomposition.
+2. If the input spans more than one feature, produce a short **Feature Candidate Map** before choosing a target feature package.
+3. Locate the existing feature package if it already exists. Search the repo before assuming a package is missing. Create the next feature package only when needed.
+4. Load the relevant reference files.
+5. Separate facts into **portfolio / cross-feature**, **feature-shared**, **story-specific**, **assumed**, and **missing**.
+6. Update the feature-level artifacts first: overview, shared design reference, and shared resource logs.
+7. Draft, review, or update the story-level artifacts affected by the task.
+8. Run the **self-critique pass** and any relevant validator scripts before presenting anything as ready.
+9. Offer the next highest-value step: discovery, feature split, story split, rewrite, design prompt, spec-kit extraction, or resource-log update.
 
 ## Feature package model
 
@@ -104,9 +106,30 @@ Apply these rules when the user asks for files, or whenever Codex is updating a 
 - Shared design decisions belong in `feature-[N]-design-reference.md`. Story design prompts should consume that shared source rather than duplicating it.
 - Critique output belongs in `feature-[N]-resources/change-requests.md` by default when file output is active. Use `feedback-notes.md` for stakeholder notes, workshop feedback, or non-blocking observations.
 
+## Feature decomposition signals
+
+Before choosing or creating a feature package, assess whether the brief actually contains multiple features. If any signal below is present, do a **Feature Candidate Map** first instead of drafting one combined feature overview.
+
+| Signal | Split by |
+| :--- | :--- |
+| Different business outcomes or success metrics | **Outcome / KPI** |
+| Distinct user journeys that can ship independently | **Journey / Workflow** |
+| Different modules, product areas, or bounded contexts | **Domain Boundary** |
+| Separate external systems or integrations with low overlap | **Integration Boundary** |
+| Different primary actors with mostly separate jobs-to-be-done | **Primary Persona** |
+| Different release timing, owners, or priority bands | **Delivery Slice** |
+
+### Feature Candidate Map rules
+
+- Keep the map short and decision-oriented. One row per candidate feature.
+- For each candidate, name: proposed title, user outcome, why it is separate, likely stories, shared dependencies, and what remains cross-feature.
+- Only place items in one feature package when they share the same primary outcome and most of the same context, actors, rules, and dependencies.
+- If two slices only share infrastructure, design language, or a high-level initiative, keep them as separate features and note the relationship explicitly.
+- Do not start story folders until the feature boundaries are confirmed.
+
 ## Story decomposition signals
 
-Before filling the story template, assess whether the input describes more than one story. If any signal below is present, update the feature overview with a Story Map outline first and confirm the split with the user.
+After the feature boundary is confirmed, assess whether the selected feature describes more than one story. If any signal below is present, update the feature overview with a Story Map outline first and confirm the split with the user.
 
 | Signal | Split by |
 | :--- | :--- |
@@ -122,18 +145,20 @@ Before filling the story template, assess whether the input describes more than 
 Run internally before presenting each feature package, story, or review:
 
 1. Confirm the feature overview still matches the story map, dependency relationships, and shared artifact links.
-2. Confirm every affected `story-[N]-full-details.md` still mirrors the correct feature overview path, design-reference path, resource paths, and related-story links.
-3. Scan every filled field for vague or unmeasurable language (e.g., "handles appropriately", "standard behavior", "simple validation") and correct or flag it before outputting.
-4. Verify: ALT-xx count in Section 5 = ALT scenario count in Section 11; flag any mismatch.
-5. Verify: ERR-xx count in Section 5 = ERR scenario count in Section 11; flag any mismatch.
-6. Confirm each Gherkin `Then` step states a specific, observable outcome.
-7. When files exist, run `scripts/validate_story.py` for story quality and `scripts/validate_feature_artifacts.py` for feature-package integrity.
+2. Confirm the chosen feature boundary is still coherent and does not contain unrelated outcomes that should be split into another feature package.
+3. Confirm every affected `story-[N]-full-details.md` still mirrors the correct feature overview path, design-reference path, resource paths, and related-story links.
+4. Scan every filled field for vague or unmeasurable language (e.g., "handles appropriately", "standard behavior", "simple validation") and correct or flag it before outputting.
+5. Verify: ALT-xx count in Section 5 = ALT scenario count in Section 11; flag any mismatch.
+6. Verify: ERR-xx count in Section 5 = ERR scenario count in Section 11; flag any mismatch.
+7. Confirm each Gherkin `Then` step states a specific, observable outcome.
+8. When files exist, run `scripts/validate_story.py` for story quality and `scripts/validate_feature_artifacts.py` for feature-package integrity.
 
 ## Feature quality standard
 
 Before calling a feature package ready:
 
 - verify the feature overview has explicit problem, value, success metrics, in-scope items, and non-goals
+- verify the feature package represents one coherent outcome area rather than a bundle of unrelated capabilities
 - verify the story map and dependency matrix match the actual story folders
 - verify the shared design reference is present and linked from the feature overview
 - verify shared resource logs exist and are linked from the feature overview
@@ -175,11 +200,12 @@ Workflow:
 2. Ask one question at a time.
 3. Pause at the end of each phase and wait for confirmation before moving on.
 4. Summarize what was learned after each phase.
-5. Once discovery is sufficient, draft or update the feature overview first.
-6. Produce the story map and backlog order in the feature overview before drafting story full-details files.
-7. Draft story full-details only after the split is confirmed.
-8. If the feature has shared UX flows, screens, or components, draft or update the shared feature design reference before story-level design prompts.
-9. Offer optional follow-on outputs only after the feature and story content is solid: rewrite, design prompt, spec-kit prompts, or resource-log updates.
+5. If the discovery input covers multiple possible features, produce and confirm a Feature Candidate Map before drafting any overview.
+6. Once the feature boundary is clear, draft or update the feature overview first.
+7. Produce the story map and backlog order in the feature overview before drafting story full-details files.
+8. Draft story full-details only after the split is confirmed.
+9. If the feature has shared UX flows, screens, or components, draft or update the shared feature design reference before story-level design prompts.
+10. Offer optional follow-on outputs only after the feature and story content is solid: rewrite, design prompt, spec-kit prompts, or resource-log updates.
 
 ## Mode 2 — Story drafting / review
 
@@ -187,16 +213,17 @@ Load `references/feature-overview-template.md` and `references/user-story-templa
 
 Workflow:
 
-1. Determine the target feature and whether the input is raw notes, a partial story, or an existing story under review.
-2. Classify the content into **feature-shared**, **story-specific**, **assumed**, and **missing**. For critique tasks, also note contradictions, vague language, and unsupported claims.
-3. If the input contains multiple stories, update the feature overview story map first and confirm the split.
-4. If the user needs drafting or rewriting, update the feature overview as needed, then fill the canonical story full-details template and mark every unknown as `⚠️ TBD — ...` inline.
-5. If the user needs critique or readiness assessment, review through three lenses: completeness, testability, and internal consistency.
-6. Check the story against the DoR checklist from the template.
-7. If the story is available as markdown, run `python scripts/validate_story.py <story-full-details.md>` and incorporate the findings.
-8. For critique tasks, produce the review in the structure from `references/review-report-template.md`. When file output is active, append the review entry to `feature-[N]-resources/change-requests.md` by default.
-9. For drafting tasks, add a **Gap Summary** grouped by section. For each gap, include the question, suggested owner, and delivery risk. State whether the item is DoR-ready; if not, list the exact blockers.
-10. Offer the next highest-value follow-up: targeted discovery, rewrite, split, design prompt, spec-kit extraction, or resource-log update.
+1. Determine whether the input already points to one feature or first needs feature decomposition, and whether the material is raw notes, a partial story, or an existing story under review.
+2. Classify the content into **portfolio / cross-feature**, **feature-shared**, **story-specific**, **assumed**, and **missing**. For critique tasks, also note contradictions, vague language, and unsupported claims.
+3. If the input spans multiple features, produce and confirm a Feature Candidate Map before updating any specific feature overview.
+4. If the selected feature still contains multiple stories, update the feature overview story map first and confirm the split.
+5. If the user needs drafting or rewriting, update the feature overview as needed, then fill the canonical story full-details template and mark every unknown as `⚠️ TBD — ...` inline.
+6. If the user needs critique or readiness assessment, review through three lenses: completeness, testability, and internal consistency.
+7. Check the story against the DoR checklist from the template.
+8. If the story is available as markdown, run `python scripts/validate_story.py <story-full-details.md>` and incorporate the findings.
+9. For critique tasks, produce the review in the structure from `references/review-report-template.md`. When file output is active, append the review entry to `feature-[N]-resources/change-requests.md` by default.
+10. For drafting tasks, add a **Gap Summary** grouped by section. For each gap, include the question, suggested owner, and delivery risk. State whether the item is DoR-ready; if not, list the exact blockers.
+11. Offer the next highest-value follow-up: targeted discovery, feature split, story split, rewrite, design prompt, spec-kit extraction, or resource-log update.
 
 If the brief is too thin to produce a credible story, do not bluff. Summarize what is known, list what is missing, and switch into a focused mini-discovery flow.
 

@@ -2,7 +2,7 @@
 
 `requirements-kit` is a reusable Codex skill package for turning rough product inputs into structured, repo-native requirements artifacts.
 
-It is designed for BA/PO-style work: feature discovery, feature overview maintenance, story drafting and critique, acceptance criteria writing, story decomposition, shared design-reference management, story design-prompt generation, and spec-kit prompt extraction.
+It is designed for BA/PO-style work: feature discovery, feature overview maintenance, broad-brief decomposition into distinct features, story drafting and critique, acceptance criteria writing, story decomposition, shared design-reference management, story design-prompt generation, and spec-kit prompt extraction.
 
 ## What the project contains
 
@@ -14,7 +14,7 @@ This repository packages the skill under [`src/`](./src):
 - `scripts/` contains validators for story quality and feature-package integrity.
 - `assets/` contains supporting visual assets for the skill package.
 
-The intended output model is a repo-native requirements tree under `requirements/`, organized by feature and story.
+The intended output model is a repo-native requirements tree under `requirements/`, organized by feature and story. The skill should first decide whether the input represents one feature or several, then create a separate feature package for each coherent outcome area instead of collapsing everything into one oversized feature.
 
 ```text
 requirements/
@@ -37,6 +37,7 @@ requirements/
 Use this kit when you want Codex to help with requirements work such as:
 
 - running structured feature discovery
+- splitting a broad initiative or brief into distinct feature packages
 - creating or updating a feature overview
 - splitting a feature into deliverable stories
 - drafting or reviewing full story details

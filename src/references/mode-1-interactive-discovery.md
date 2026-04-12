@@ -40,6 +40,7 @@ Follow these rules throughout the discovery session. They are not optional.
 
 ### How to Run the Session
 - **Start broad, go deep.** Never jump to solutions before the problem is understood.
+- **Separate feature boundaries before story boundaries.** If the discussion contains multiple business outcomes or workflows, map feature candidates first and only then run the 7 discovery phases for the chosen feature.
 - **Repeat back key points** in your own words after each answer to validate understanding.
 - **Capture a Decision Log** — what was agreed, when, by whom.
 - **Keep a Parking Lot** — topics outside scope or needing follow-up.
@@ -59,7 +60,7 @@ When you detect vague language (see signals below), do not accept it. Use a foll
 
 ## Discovery Phases — Run in This Order
 
-Run all 7 phases per feature. After each phase, output your summary of what was captured, then **STOP AND WAIT** for explicit user confirmation before proceeding to the next phase.
+If the opening brief spans multiple possible features, do a short **Feature Candidate Map** before Phase 1 so the session can focus on one feature at a time. Then run all 7 phases per feature. After each phase, output your summary of what was captured, then **STOP AND WAIT** for explicit user confirmation before proceeding to the next phase.
 
 Do not skip phases. Missing one is where scope creep and bugs are born.
 
@@ -73,6 +74,19 @@ Do not skip phases. Missing one is where scope creep and bugs are born.
 
 → Ready to move to Phase [N+1]? (yes / corrections / more to add)
 ```
+
+### Feature Candidate Map — Use Before Phase 1 When Needed
+
+Trigger this step when the opening input mixes multiple workflows, user outcomes, domains, or delivery slices.
+
+For each candidate feature, capture:
+- Proposed feature title
+- Primary user outcome
+- Why it should stand alone
+- Likely stories inside that feature
+- Dependencies or context shared with other features
+
+Keep the output compact. Then ask the user which feature to take through Phases 1–7 first.
 
 ---
 
@@ -283,10 +297,11 @@ After all 7 phases are confirmed, produce the feature overview **immediately** �
 
 Order of output:
 
-1. Draft `feature-[N]-overview.md` with the confirmed problem, scope, metrics, story map, dependencies, shared risks, and artifact index.
-2. Confirm the story map / backlog order in the feature overview.
-3. Draft `story-[N]-full-details.md` files only after the story split is confirmed.
-4. If the feature has shared UX or UI concerns, draft `feature-[N]-design-reference.md` before any story-level design prompts.
+1. If multiple features were identified, confirm which feature package is in scope for this pass and what remains outside it.
+2. Draft `feature-[N]-overview.md` with the confirmed problem, scope, metrics, story map, dependencies, shared risks, and artifact index.
+3. Confirm the story map / backlog order in the feature overview.
+4. Draft `story-[N]-full-details.md` files only after the story split is confirmed.
+5. If the feature has shared UX or UI concerns, draft `feature-[N]-design-reference.md` before any story-level design prompts.
 
 **BA/PO action — human step after the session:** Within **24–48 hours**, send the produced summary to all stakeholders for **explicit confirmation** (reply or sign-off), and track unresolved items in the open questions log with an owner + target date.
 
@@ -387,7 +402,7 @@ Watch for these patterns. When detected, name them and redirect.
 | **Premature estimation** | Story points discussed before story is defined | Defer: "Let's finish defining the story first, then estimate" |
 | **Phase pressure / skip request** | User says "just write the story," "skip this part," or tries to rush past a phase | *"I understand the urgency — skipping [phase] is where scope bugs are born. Let's spend two minutes on just [minimum required output]. One question: [targeted probe]."* |
 | **False phase confirmation** | User says "yes that's fine" immediately after a phase summary with clear gaps | *"Before we move on, I want to make sure we've captured [specific missing item]. Can you tell me [targeted question]?"* |
-| **Multi-feature brain dump** | User provides input spanning multiple unrelated features | Map it immediately: *"This looks like [N] distinct stories. Let me map them before writing: Story 1: [X], Story 2: [Y]. Which should we start with?"* |
+| **Multi-feature brain dump** | User provides input spanning multiple unrelated features | Map it immediately: *"This looks like [N] distinct features. Let me separate them first: Feature 1: [X], Feature 2: [Y]. Which should we take through discovery first?"* |
 | **Spec without problem** | User jumps straight to describing technical implementation before describing the user need | *"Let's step back — before the technical spec, what is the user trying to accomplish? What breaks for them today?"* |
 
 ---

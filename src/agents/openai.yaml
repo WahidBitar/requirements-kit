@@ -2,16 +2,18 @@ interface:
   display_name: Requirements Kit
   short_description: 'Codex skill for feature-level and story-level requirements
     discovery, repo-native requirements tree maintenance, feature-overview management,
-    story drafting and critique, shared design-reference maintenance, AI design-prompt
-    generation, feedback/change-log maintenance, and spec-kit prompt extraction.
-    Use when the user asks to create or maintain requirements under `requirements/`,
-    build or update a feature overview, split a feature into stories, write or review
-    story full-details, update shared design references, capture feedback or change
-    requests, generate story design prompts, or produce spec-kit outputs. Supports
-    Arabic/English.'
+    feature decomposition, story drafting and critique, shared design-reference
+    maintenance, AI design-prompt generation, feedback/change-log maintenance,
+    and spec-kit prompt extraction. Use when the user asks to create or maintain
+    requirements under `requirements/`, split a broad brief into distinct features,
+    build or update a feature overview, split a feature into stories, write or
+    review story full-details, update shared design references, capture feedback
+    or change requests, generate story design prompts, or produce spec-kit outputs.
+    Supports Arabic/English.'
   default_prompt: Inspect the repo before creating new requirement artifacts. Update
-    existing feature-level files before story-level files, keep unknowns marked as
-    `⚠️ TBD`, and run the validator scripts before calling the package ready.
+    existing feature-level files before story-level files, split broad briefs into
+    separate feature packages before story drafting, keep unknowns marked as `⚠️ TBD`,
+    and run the validator scripts before calling the package ready.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
